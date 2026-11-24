@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The SSD is part of the memory hierarchy — Bryan Debnam</title>
+<meta name="description" content="Running a 400 GB int4 model on 144 GB of VRAM and 128 GB of RAM by treating local NVMe as the third tier of the memory hierarchy.">
+<link rel="canonical" href="https://bryandebnam.com/colibri/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bryan Debnam">
+<meta property="og:title" content="The SSD is part of the memory hierarchy">
+<meta property="og:description" content="A 400 GB model, 144 GB of VRAM, 128 GB of RAM — and why the NVMe tier is what makes the judge runnable.">
+<meta property="og:url" content="https://bryandebnam.com/colibri/">
+<meta name="twitter:card" content="summary">
+<style>
+:root {
+  --bg: #ffffff; --fg: #1b1f24; --muted: #5b6570; --accent: #1f4e9c;
+  --rule: #d8dee6; --card: #f6f8fa; --code-bg: #eef1f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1319; --fg: #e6e9ee; --muted: #9aa5b1; --accent: #7aa7ee;
+    --rule: #263040; --card: #161c25; --code-bg: #1b222c;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.62 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 48px 22px 80px; }
+.crumb { font-size: 0.9rem; margin: 0 0 18px; }
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.4px; }
+h1 + p { color: var(--muted); margin: 0 0 6px; font-size: 1.05rem; }
+h2 {
+  font-size: 1.32rem; margin: 44px 0 14px; padding-bottom: 7px;
+  border-bottom: 2px solid var(--accent); color: var(--accent);
+}
+h3 { font-size: 1.06rem; margin: 28px 0 8px; }
+p, li { margin: 8px 0; }
+ul, ol { padding-left: 22px; }
+a { color: var(--accent); }
+strong { color: var(--fg); }
+em { color: var(--muted); }
+code {
+  background: var(--code-bg); padding: 1px 5px; border-radius: 3px;
+  font: 0.88em/1.4 "SF Mono", Consolas, monospace;
+}
+pre {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 14px 16px; overflow-x: auto; font: 0.86em/1.5 "SF Mono", Consolas, monospace;
+}
+.meta { color: var(--muted); font-size: 0.9rem; }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { border: 1px solid var(--rule); padding: 6px 9px; text-align: left; }
+th { background: var(--card); }
+footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
+         color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="/">Portfolio</a> / Independent R&amp;D / Colibri judge</p>
+
+<h1>The SSD is part of the memory hierarchy</h1>
+<p class="meta">Independent R&amp;D · Reference build · 2026-11-24</p>
+
+<p><strong>A 400 GB model on a box with 144 GB of VRAM and 128 GB of RAM.</strong> The GPU isn't the whole story.</p>
+
+<p>I ran a second-opinion judge for experiments a primary judge flagged as uncertain. It serves an int4 model locally, keeps hot experts in VRAM, and returns verdicts to the experiment tracker.</p>
+
+<h2>The surprising part</h2>
+
+<p><strong>The SSD is part of the memory hierarchy.</strong></p>
+
+<p>144 GB of VRAM plus roughly 60 GB of pinned RAM still does not fit a 400 GB model. Without local NVMe, the engine would need to stream weights over the network, or it would not start at all.</p>
+
+<p><strong>The SSD isn't just storing the model. It's helping serve the model.</strong></p>
+
+<pre>VRAM (hot experts, attention)  →  RAM (pinned working set)  →  NVMe (full weights + usage history)</pre>
+
+<h2>The numbers</h2>
+
+<div class="tablewrap">
+<table>
+<tr><th>Thing</th><th>Figure</th><th>Note</th></tr>
+<tr><td>Model</td><td>GLM-5.2, 744B parameters</td><td>The model Colibrì runs.</td></tr>
+<tr><td>Parameter store on disk</td><td>~400 GB int4</td><td>Read-only model weights.</td></tr>
+<tr><td>Active parameters per token</td><td>~5–7%</td><td>Mixture-of-Experts routing.</td></tr>
+<tr><td>Dense core</td><td>~10 GB</td><td>Fires on every token; stays resident.</td></tr>
+<tr><td>Experts streamed from SSD</td><td>~370 GB</td><td>Selected on demand by the router.</td></tr>
+<tr><td>Physical VRAM</td><td>144 GB</td><td>Two 72 GB cards.</td></tr>
+<tr><td>VRAM budgeted to the judge</td><td>120 GB</td><td>Leaves capacity for other GPU work.</td></tr>
+<tr><td>System RAM on the node</td><td>128 GB</td><td>Hardware capacity.</td></tr>
+<tr><td>Pinned RAM tier</td><td>~60 GB</td><td>Hot experts kept resident in RAM.</td></tr>
+</table>
+</div>
+
+<p>The arithmetic is the point: <code>120 GB VRAM + 60 GB pinned RAM = ~180 GB</code> budgeted tiers, or
+<code>144 GB + 60 GB = ~204 GB</code> physically available. Both are far short of 400 GB. The remaining
+working set has to live on, and be served from, local NVMe.</p>
+
+<h2>Why MoE changes the problem</h2>
+
+<p>A dense model fires all of its parameters for every token, so it must be fully resident. A
+Mixture-of-Experts model routes each token to a small subset of expert sub-networks. For GLM-5.2 only
+around 5–7% of parameters are active per token.</p>
+
+<p>That turns “does the model fit?” from a pass/fail question into a <strong>speed dial</strong>: keep the
+dense core resident, keep the hottest experts in VRAM, keep a larger pinned working set in RAM, and fetch
+the rest from NVMe when the router asks for it.</p>
+
+<h2>The three tiers</h2>
+
+<h3>Tier 1 — VRAM</h3>
+<p>Holds hot experts and attention state. Tensor-core int4 × fp16 math and attention sharding only exist
+on this path. The engine budgets 120 GB rather than all 144 GB so other GPU slots can still use the cards.
+A CUDA resident-tensor count in the log is the proof that tensors really are on the GPU; a count of zero
+means the run has silently become CPU-only.</p>
+
+<h3>Tier 2 — RAM</h3>
+<p>A pinned working set (~60 GB) holds the next-hottest experts. An earlier attempt to pin more pushed
+projected peak memory above what was available and the engine refused to start. Persisted usage history
+decides what to pin, so the next run starts warm rather than cold.</p>
+
+<h3>Tier 3 — NVMe</h3>
+<p>Holds the full ~400 GB int4 weight set, read-only, plus the usage history that drives expert pinning.
+It absorbs the overflow that cannot fit in VRAM or RAM.</p>
+
+<h2>What happens without the SSD</h2>
+
+<ol>
+<li><strong>The weights have nowhere to live locally.</strong> 400 GB does not fit in 128 GB RAM, and even
+    144 GB VRAM + 60 GB pinned RAM is only ~204 GB.</li>
+<li><strong>The engine loses its third tier.</strong> Expert/KV paging would have to come from network
+    storage or fail.</li>
+<li><strong>Pinning goes cold.</strong> Without persisted usage history, pinning starts from an empty
+    histogram on every run.</li>
+<li><strong>Scheduling breaks.</strong> Node affinity to a machine with the local disk device goes away.</li>
+</ol>
+
+<p>Practical outcomes, in order of preference: keep the SSD; re-quantise to a model small enough for
+VRAM + RAM; source weights over the network with the latency and new failure domain that implies; or fall
+back to a larger frontier model. A CPU-only fallback does not rescue it — CPU has less memory bandwidth
+and no VRAM tier, so it just pages to whatever storage remains and falls further behind.</p>
+
+<h2>Frontier model as escalation, not replacement</h2>
+
+<div class="tablewrap">
+<table>
+<tr><th></th><th>Local judge</th><th>Larger frontier model</th></tr>
+<tr><td>Role</td><td>Independent second opinion on flagged runs.</td><td>Escalation when judges disagree.</td></tr>
+<tr><td>Data path</td><td>Verdict goes to the experiment tracker; no external API call.</td><td>Context may leave the cluster; needs an API credential.</td></tr>
+<tr><td>Isolation</td><td>Only the tracker credential exists in its namespace; generated-code pods see none of it.</td><td>Credential sits with the caller; broader trust surface.</td></tr>
+<tr><td>Failure mode</td><td>Local GPU or disk maintenance pauses the batch.</td><td>Outage or rate limit stalls review.</td></tr>
+<tr><td>Cost / latency</td><td>Local, bounded, short JSON verdict.</td><td>Per-token cost and network latency.</td></tr>
+</table>
+</div>
+
+<p>The point is not that one model is “better”. It is that sensitive work can stay local, with a frontier
+model reserved for cases that genuinely need it.</p>
+
+<h2>How it fits into the dev loop</h2>
+
+<pre>loop run → primary judge panel flags uncertainty
+         → backfill judge grades flagged runs in a separate GPU queue
+         → score + note written to the experiment tracker</pre>
+
+<p>Loop jobs never request a GPU. They call models over HTTP, so CPU work and GPU judging take turns
+instead of competing for the same cards. The judge runs as a bounded batch Job with a deadline, capped
+output tokens, and a slot that is released when it exits.</p>
+
+<h2>Use cases at a glance</h2>
+
+<div class="tablewrap">
+<table>
+<tr><th>Situation</th><th>Preferred path</th></tr>
+<tr><td>Routine flagged runs</td><td>Local second opinion — local, queued, cheap.</td></tr>
+<tr><td>Disagreement between judges</td><td>Escalate to the larger frontier model.</td></tr>
+<tr><td>GPU / SSD maintenance</td><td>Frontier model; local batch paused.</td></tr>
+<tr><td>Sensitive or air-gapped work</td><td>Local judge only; no external call.</td></tr>
+<tr><td>No SSD tier available</td><td>Local 400 GB judge cannot run; use the frontier model or re-quantise.</td></tr>
+</table>
+</div>
+
+<h2>What still needs measuring</h2>
+
+<p>The argument is based on configuration and captured incidents, not a benchmark table. Before claiming
+a speedup, capture: wall-clock per judged run; prefill and decode tokens per second; CUDA resident tensor
+count; device utilisation and VRAM used; bytes spilled from each tier, especially NVMe; and time from
+flag to written score.</p>
+
+<h2>Next steps</h2>
+
+<ol>
+<li>Prove the deny-all network policy with a probe pod before relying on it.</li>
+<li>Put the loop behind a narrow pod-executor and a queue; keep the existing backend as default initially.</li>
+<li>Ship digest-pinned images through GitOps.</li>
+<li>Run a canary comparing verdict, iterations, tokens and wall-clock against the current path.</li>
+<li>Move from hand-started runs to a nightly scheduled job.</li>
+<li>Later: stronger runner isolation and fair sharing if more tenants appear.</li>
+</ol>
+
+<h2>Credit</h2>
+
+<p>Inspired by <a href="https://www.secureinseconds.com/blog/2026-07-16-run-frontier-ai-locally-ssd">Run a
+744-Billion-Parameter AI Model Locally, Off Your Own SSD</a> from Secure in Seconds, shared by Tony Moore.</p>
+
+<footer>Independent R&amp;D write-up. Scope: Reference build — complete and running in a single environment, not scale-tested.</footer>
+
+</div>
+</body>
+</html>

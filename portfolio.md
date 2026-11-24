@@ -93,7 +93,8 @@ A ~60-instance self-hosted platform on a single dual-GPU host — the environmen
 
 **Detail —** [Architecture & infrastructure deck](architecture/) ·
 [AI service cards](model-cards/) for the on-prem model fleet ·
-[Case study: self-hosted GPU economics](case-studies/gpu-economics/)
+[Case study: self-hosted GPU economics](case-studies/gpu-economics/) ·
+[The SSD as a memory tier for a local 744B-parameter judge](colibri/)
 
 - **Incus** (LXD-successor) fleet — ~60 containers/VMs across projects; a 3-master/3-worker
   k3s cluster; ZFS/Btrfs pools with snapshot rollback; four segmented bridge networks with
