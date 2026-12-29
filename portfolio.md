@@ -212,6 +212,19 @@ repo goes through a multi-scanner security gate, and every finding lands in one 
   database (read-only dump accounts); everything **age-encrypted to a hardware-key recipient**,
   shipped off-box to a NAS and checksum-verified; a status dashboard over the job history.
 
+### 9. Data centers in orbit — **[Independent R&D]** · *POC (interactive model)*
+
+I was curious what my own workstation would look like in space after watching
+[SpaceX's Million Satellites Fail a Basic Physics Test](https://www.youtube.com/watch?v=piuEOeBkNQc)
+(Astraveo), so I built a visual model inspired by it: **[Data centers in orbit](orbit/)**.
+
+- Sizes the solar panels, radiator and batteries for anything from one workstation to every data
+  center on Earth, in low Earth orbit or at the Sun–Earth L1 point, drawn to scale.
+- Simulates one orbit (coolant and GPU temperature, battery charge), estimates the Kessler
+  chain-reaction risk and satellite limit per orbital shell, and compares the cost with building
+  on the ground.
+- Rough estimates for exploring the trade-offs, not an engineering design.
+
 ## Skills — evidenced vs. actively building
 
 | Area | Evidenced (projects above) | Actively building |
