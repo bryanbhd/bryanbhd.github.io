@@ -120,7 +120,7 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
   <div class="hero">
    <div class="stage">
     <svg id="orb" viewBox="0 0 400 328" role="img" aria-label="Orbit seen from above the orbit plane, sun to the left, Earth's shadow to the right"></svg>
-    <div class="live" aria-live="off"><span>Minute <b id="lMin">0</b></span><span id="lSun">In sunlight</span><span>Coolant <b id="lCool">–</b></span><span>Battery <b id="lBat">–</b></span></div>
+    <div class="live" aria-live="off"><span>Minute <b id="lMin">0</b></span><span id="lSun">In sunlight</span><span>Coolant <b id="lCool">–</b></span><span>Battery <b id="lBat">–</b></span><span id="lLegend"></span></div>
    </div>
    <div>
     <h2 id="head" class="sub">What it takes</h2>
@@ -370,6 +370,7 @@ function drawL1(p, s) {
    ${relayRing(p, 350, cy)}
    <g id="sat"><rect x="-5" y="-5" width="10" height="10" rx="1.5" fill="#d8dde8"/><rect x="-22" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="7" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="-2" y="5" width="4" height="12" fill="var(--cold)"/></g>`;
   anim.geo = {cx, cy, ro};
+  updLegend(p);
 }
 function drawOrbit(p, s) {
   if (p.orbit === 'l1') return drawL1(p, s);
@@ -395,6 +396,7 @@ function drawOrbit(p, s) {
    <g id="sat"><rect x="-5" y="-5" width="10" height="10" rx="1.5" fill="#d8dde8"/><rect x="-22" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="7" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="-2" y="5" width="4" height="12" fill="var(--cold)"/></g>
    <g id="l1mark" style="cursor:pointer" role="button" aria-label="Show the Sun–Earth L1 view"><rect x="0" y="${cy - 34}" width="66" height="84" fill="transparent"/><circle cx="42" cy="${cy}" r="10" fill="none" stroke="var(--ink)" stroke-opacity=".5" stroke-dasharray="3 3"/><circle cx="42" cy="${cy}" r="3" fill="var(--ink)"/><text x="42" y="${cy - 16}" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">L1</text><text x="4" y="${cy + 26}" fill="var(--mu)" font-size="10">${US() ? '930,000 mi' : '1.5M km'}</text><text x="4" y="${cy + 39}" fill="var(--mu)" font-size="10">tap to view</text></g>`;
   anim.geo = {cx, cy, ro};
+  updLegend(p);
 }
 
 function fleet(p) {                    // satellites needed for the chosen machine and scale
@@ -415,6 +417,15 @@ function relayRing(p, ex, ey) {
   return `<g style="pointer-events:none">${[-14, 0, 14].map(d => `<line x1="${ex - 108}" y1="${ey + d}" x2="${ex - 28}" y2="${ey + d / 2}" stroke="var(--hot)" stroke-opacity=".6" stroke-dasharray="2 4"/>`).join('')}</g>` +
     `<g id="relayring" style="pointer-events:none">${g}</g><text x="388" y="${ey - 36}" text-anchor="end" fill="var(--cold)" font-size="11">relays near Earth</text>`;
 }
+const satIcon = '<svg width="26" height="14" viewBox="-13 -7 26 14" aria-hidden="true"><g transform="scale(.55)"><rect x="-5" y="-5" width="10" height="10" rx="1.5" fill="#d8dde8"/><rect x="-22" y="-3" width="15" height="6" fill="#4f7cff"/><rect x="7" y="-3" width="15" height="6" fill="#4f7cff"/><rect x="-2" y="5" width="4" height="12" fill="#5ad1e6"/></g></svg>';
+function updLegend(p) {                  // fleets: the satellite icon moves to a legend; dots stand for groups
+  const n = fleet(p), el = $('lLegend');
+  if (n <= 1) { el.innerHTML = ''; return; }
+  $('sat')?.remove();
+  const rl = relayInfo(p), cloud = p.orbit === 'l1', shown = cloud && rl.on ? Math.max(1, Math.round(n * (1 - rl.share))) : n;
+  const lg = Math.log10(shown), dots = Math.min(shown, cloud ? 260 : 380, Math.max(12, Math.round(10 * lg * lg)));
+  el.innerHTML = `${satIcon} = 1 satellite <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#e6eaf2;margin:0 4px 1px 10px"></span> = ≈ ${fmt(shown / dots)} satellites`;
+}
 function swarm(p, cx, cy, ro, cloud = false) {
   const rl = relayInfo(p), total = fleet(p);
   const n = cloud && rl.on ? Math.max(1, Math.round(total * (1 - rl.share))) : total;
@@ -429,7 +440,7 @@ function swarm(p, cx, cy, ro, cloud = false) {
   }
   return `<g id="swarm" style="pointer-events:none">${g}</g><text x="388" y="20" text-anchor="end" fill="var(--ink)" font-size="15" font-weight="600">${fmt(total)} satellites</text>` +
     (cloud && rl.on ? `<text x="388" y="36" text-anchor="end" fill="var(--mu)" font-size="12">${fmt(n)} at L1 · ${fmt(total - n)} near Earth</text>` : '') +
-    (each > 1.05 ? `<text x="388" y="${cloud && rl.on ? 52 : 36}" text-anchor="end" fill="var(--mu)" font-size="12">${fmt(dots)} dots, each ≈ ${fmt(each)}</text>` : '');
+    '';
 }
 function tick(now) {
   const {s, sim, geo} = anim;
