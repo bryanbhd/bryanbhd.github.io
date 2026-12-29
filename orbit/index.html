@@ -499,12 +499,13 @@ function tick(now) {
 
 /* ---------- charts ---------- */
 function chart(svg, sim, series, yMin, yMax, unit, refLine) {
+  const step = [10, 20, 25, 50, 100].find(st => (yMax - yMin) / st <= 6) || 100;   // round axis steps
+  yMin = Math.floor(yMin / step) * step; yMax = Math.ceil(yMax / step) * step;
   const W = svg.clientWidth || 500, H = 240, L = 44, R = 10, Tp = 12, B = 28;
   const x = m => L + (m / sim.Tmin) * (W - L - R), y = v => Tp + (1 - (v - yMin) / (yMax - yMin)) * (H - Tp - B);
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const ticks = 4, grid = [];
-  for (let i = 0; i <= ticks; i++) {
-    const v = yMin + (yMax - yMin) * i / ticks;
+  const grid = [];
+  for (let v = yMin; v <= yMax + 1e-9; v += step) {
     grid.push(`<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ln)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" fill="var(--mu)" font-size="12">${fmt(v)}${unit}</text>`);
   }
   const shade = sim.shadowTo > sim.shadowFrom ? `<rect x="${x(sim.shadowFrom)}" y="${Tp}" width="${x(sim.shadowTo) - x(sim.shadowFrom)}" height="${H - Tp - B}" fill="#2a3350" fill-opacity=".7"/>` : '';
