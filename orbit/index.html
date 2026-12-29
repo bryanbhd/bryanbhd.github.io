@@ -103,7 +103,6 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
   <div class="pick">
    <div class="row" id="qWhat">
     <button type="button" data-q="ws">My workstation</button>
-    <button type="button" data-q="desk">Gaming PC (RTX 5090)</button>
     <button type="button" data-q="rack">Rack of 4 H200 servers</button>
     <button type="button" data-q="b100">100 MW data center</button>
     <button type="button" data-q="b1g">1 GW B200 campus</button>
@@ -206,7 +205,7 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
   <h2 id="costHead">What it costs</h2>
   <p class="lede" id="costSay"></p>
   <div class="scroll"><table class="ctab"><thead><tr><th></th><th>On Earth</th><th>In space, today's rockets</th><th>In space, if Starship hits its target</th></tr></thead><tbody id="costT"></tbody></table></div>
-  <p class="cmp">Rough estimates, not quotes. Computers: about $15k for the workstation, $5k for the gaming PC, $300k per H200 server and $500k per B200 server. On Earth: about $11 million per MW to build, split roughly 30% building and land, 45% power (grid hookup, UPS batteries with 5–15 minutes of runtime, diesel generators) and 25% cooling (chillers, AC, cooling towers, liquid cooling), plus 5 years of power at 7¢ per kWh with 30% extra for cooling. In space: launch about $3,000 per kg on today's reusable rockets and $300 per kg if Starship reaches its goals (about 3.5× more to reach L1), plus solar panels, radiator, frame and radio at about $29 per watt today or $15 per watt mass-produced, and batteries at about $1,500 per kWh for space-grade lithium-ion today or $300 per kWh mass-produced, sized by the simulator (bigger when the orbit passes through Earth's shadow). Battery weight is already in the launch cost. Satellites last about 5 years and cannot be repaired.</p>
+  <p class="cmp">Rough estimates, not quotes. Computers: about $15k for the workstation, $300k per H200 server and $500k per B200 server. On Earth: about $11 million per MW to build, split roughly 30% building and land, 45% power (grid hookup, UPS batteries with 5–15 minutes of runtime, diesel generators) and 25% cooling (chillers, AC, cooling towers, liquid cooling), plus 5 years of power at 7¢ per kWh with 30% extra for cooling. In space: launch about $3,000 per kg on today's reusable rockets and $300 per kg if Starship reaches its goals (about 3.5× more to reach L1), plus solar panels, radiator, frame and radio at about $29 per watt today or $15 per watt mass-produced, and batteries at about $1,500 per kWh for space-grade lithium-ion today or $300 per kWh mass-produced, sized by the simulator (bigger when the orbit passes through Earth's shadow). Battery weight is already in the launch cost. Satellites last about 5 years and cannot be repaired.</p>
  </div>
 </section>
 
@@ -220,7 +219,7 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
    <li>Every watt the machine uses ends up as heat, plus 8% power-conversion loss. At light load a bypass valve sends coolant around the radiator so the loop does not freeze or over-cool. GPU temperature = coolant + the cold plate's rise, which grows with the GPU's size: about 17 °C for a 300 W card, 28 °C for a 700 W H200 and 35 °C for a 1,000 W B200 at full load (10 °C + 2.5 °C per 100 W of rated power, scaled by how hard it is working).</li>
    <li>Battery: lithium-ion at 150 Wh/kg, sized for the shadow at the chosen depth of discharge (LEO batteries cycle about 15 times a day, so 20–40% is usual), and never less than 10 minutes of reserve.</li>
    <li>Mass: solar array 3 kg/m², radiator 6 kg/m², the computer itself 25 kg, or 13 kg per kW for big servers, with fans and air coolers removed, cold plates and pump 4 kg plus loop fluid, structure and radio 10 kg plus 15%. Rough estimates for comparing options, not a spacecraft design.</li>
-   <li>Presets, at full load: RTX PRO 5000 Blackwell 300 W, RTX 5090 575 W, H200 SXM 700 W, B200 about 1,000 W per GPU; the H200 and B200 servers add two server CPUs and about 2–3.5 kW of networking, NVSwitch, memory and drives (about 10.2 and 14.3 kW in all, the vendors' maximum system power for DGX-class servers). A rack of 4 H200 servers is about 41 kW.</li>
+   <li>Presets, at full load: RTX PRO 5000 Blackwell 300 W, H200 SXM 700 W, B200 about 1,000 W per GPU; the H200 and B200 servers add two server CPUs and about 2–3.5 kW of networking, NVSwitch, memory and drives (about 10.2 and 14.3 kW in all, the vendors' maximum system power for DGX-class servers). A rack of 4 H200 servers is about 41 kW.</li>
    <li>Chain reaction: R₀ = lethal pieces per crash × (dead satellites per km³ × average target area × distance a piece flies × share of its time in the shell). Starting values: 1% of satellites stay up dead, SpaceX's 800 m² satellites, 100 lethal pieces per crash, 10 km/s, a dead satellite's life of 1 year at 500 km tripling every 100 km. It ignores the debris already in orbit and pieces too small to track, both of which make it worse.</li>
    <li>Also built in: a tumbling flat plate shows on average a quarter of its total surface, so if 800 m² counts both faces the target is 200 m², not 400; light fragments fall several times faster than a whole satellite; and a crash throws pieces hundreds of km above and below the shell, so they spend only part of their time in it. The values used (5× faster, 300 km spread) are rough guesses to show the size of each effect.</li>
    <li>Sun–Earth L1 halo: about 1.5 million km (930,000 mi) toward the Sun, always in sunlight, and Earth is so small from there that the radiator sees cold deep space on both faces. A halo orbit takes about 6 months; the charts show 6 hours of steady running. For collisions, dead satellites and debris drift away from L1 within about 3 months (it cannot hold anything that stops steering), relative speeds are about 0.2 km/s, and the halo region is taken as about 1 million km across. A few-second signal delay and the laser link back to Earth are the real limits there.</li>
@@ -241,7 +240,6 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
      <legend>The machine</legend>
      <div class="row" id="mPresets">
       <button type="button" data-m="ws" aria-pressed="true">My workstation: 2× RTX PRO 5000</button>
-      <button type="button" data-m="desk" aria-pressed="false">RTX 5090 desktop</button>
       <button type="button" data-m="h200" aria-pressed="false">H200 server: 8× H200</button>
       <button type="button" data-m="b200" aria-pressed="false">B200 server: 8× B200</button>
      </div>
@@ -276,7 +274,7 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
 const $ = id => document.getElementById(id);
 const SIG = 5.670374e-8, RE = 6371, MU = 398600.4418, SUN = 1361, EIR = 237;
 const EPS = 0.88, ABS = 0.2, FIN = 0.85, CONV = 1.08;
-const machines = {ws:[2,300,280,200], desk:[1,575,170,100], h200:[8,700,700,3900], b200:[8,1000,700,5600]};
+const machines = {ws:[2,300,280,200], h200:[8,700,700,3900], b200:[8,1000,700,5600]};
 const orbits = {dd:[1000,80], nm:[1000,0], i30:[550,20], l1:[1000,90]};
 const ids = ['units','gpuN','gpuW','cpuW','othW','work','scale','orbit','alt','beta','tc','eff','dod','radM'];
 const fmt = (x, d=0) => x.toLocaleString('en-US', {maximumFractionDigits:d, minimumFractionDigits:d});
@@ -722,7 +720,7 @@ window.kReady = true;
 
 
 /* ---------- cost ---------- */
-const PRICE = {ws: 15e3, desk: 5e3, h200: 300e3, b200: 500e3};   // per machine, US$
+const PRICE = {ws: 15e3, h200: 300e3, b200: 500e3};   // per machine, US$
 const money = x => x >= 1e12 ? `$${fmt(x / 1e12, 1)} trillion` : x >= 1e9 ? `$${fmt(x / 1e9, 1)} billion` : x >= 1e6 ? `$${fmt(x / 1e6, 1)}M` : x >= 1e3 ? `$${fmt(x / 1e3, 0)}k` : `$${fmt(x)}`;
 function drawCost(p, s, N, machineW, rl, sL1, sNear, key) {
   const W = machineW * N, mkg = s.mass * N, l1 = p.orbit === 'l1';
@@ -751,7 +749,7 @@ function drawCost(p, s, N, machineW, rl, sL1, sNear, key) {
   $('costSay').textContent = `If Starship reaches its launch-price goal, it drops to about ${fmt(soon / earth, 1)}× the cost of building on Earth. The computers cost the same either way; the difference is launch and the satellite around them.`;
 }
 /* ---------- quick picker ---------- */
-const quick = {ws: ['ws', '1'], desk: ['desk', '1'], rack: ['h200', 'x4'], h100: ['h200', '100000000'], b100: ['b200', '100000000'], b1g: ['b200', '1000000000'], earth: ['b200', '47000000000'], spacex: ['b200', '120000000000']};
+const quick = {ws: ['ws', '1'], rack: ['h200', 'x4'], h100: ['h200', '100000000'], b100: ['b200', '100000000'], b1g: ['b200', '1000000000'], earth: ['b200', '47000000000'], spacex: ['b200', '120000000000']};
 function markQuick() {
   const m = Object.keys(machines).find(k => ['gpuN', 'gpuW', 'cpuW', 'othW'].every((id, j) => +$(id).value === machines[k][j]));
   for (const b of document.querySelectorAll('#qWhat button')) { const [qm, qs] = quick[b.dataset.q]; b.setAttribute('aria-pressed', qm === m && qs === $('scale').value); }
