@@ -91,6 +91,9 @@ label.chk:has(input:disabled){opacity:.45;cursor:default}
 .ctab tr.tot td{font-weight:700;color:var(--ink);font-size:17px;border-bottom:0}
 .ctab tr.per td{color:var(--mu);font-size:14px}
 .scroll{overflow-x:auto;max-width:100%}
+.listen{margin:18px 0 4px;max-width:760px}
+.listen audio{width:100%;height:44px}
+.readalong{color:var(--mu);font-size:16px;max-width:70ch}
 h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:500;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -100,6 +103,11 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
  <div class="wrap">
   <h1>Data centers in orbit</h1>
   <p class="lede">Pick something to fly and an orbit. The picture shows the solar panels and radiator it needs, drawn to scale. Inspired by <a href="https://www.youtube.com/watch?v=piuEOeBkNQc" style="color:var(--cold)">SpaceX's Million Satellites Fail a Basic Physics Test</a> (Astraveo).</p>
+  <div class="listen">
+   <audio id="narr" controls preload="none" src="narration.mp3"></audio>
+   <p class="cmp" style="margin:6px 0 0">Listen: what it would take, and whether it's worth it (about 6 minutes). Narration: AI-generated in my voice (Chatterbox).</p>
+   <details><summary style="font-size:16px">Read along</summary><div class="readalong"><p>Start with something small. A two-GPU workstation, the kind that runs AI models at home, uses about one kilowatt. To run it in space, you&#x27;d need about fifty square feet of solar panels, and twenty more square feet of radiator. That&#x27;s because space has no air. Fans don&#x27;t work. The only way to get rid of heat is to let a panel glow it away, like a stove top cooling off in the dark.</p><p>Now scale it up. Every data center on Earth together uses about forty-seven gigawatts, around one and a half percent of the world&#x27;s electricity. Putting that much computing in orbit would take more than a hundred square miles of panels, and about four hundred thousand satellites. SpaceX&#x27;s approved plan is bigger still. One million satellites, about two and a half times all the data centers on Earth today.</p><p>So what&#x27;s good about it?</p><p>First, sunlight. In the right orbit, a satellite is in sunlight almost all the time. No clouds, no night, no power plant, and no fuel bill.</p><p>Second, water. On the ground, American data centers used about seventeen billion gallons of water directly in 2023, and more than two hundred billion gallons through the power plants that feed them. In space, cooling uses no water at all.</p><p>Third, land. Nothing gets built in anyone&#x27;s back yard.</p><p>Now the costs, and they&#x27;re real.</p><p>Getting there is expensive. With today&#x27;s rockets, our model says building in orbit costs roughly four times more than building on the ground. If SpaceX&#x27;s Starship reaches its price goal, that gap could shrink to about thirty percent more. That&#x27;s why scale matters. Cheaper rockets, and satellites built on assembly lines like Starlink, are the only path to affordable.</p><p>Rockets also pollute where it hurts most. Their soot goes straight into the upper atmosphere, where studies find it warms about five hundred times more, pound for pound, than soot from the ground. And when old satellites burn up on the way down, they leave behind aluminum oxide, which may slow the healing of the ozone layer. In 2022, that was about seventeen tons. With mega-constellations, scientists project more than three hundred and sixty tons a year. The chemistry is still being studied, but it&#x27;s a real concern.</p><p>Then there&#x27;s crowding. If two satellites collide, the pieces can hit others, and those pieces hit more. That&#x27;s called Kessler syndrome, a chain reaction. Low orbits clean themselves, because thin air drags dead satellites down within a few years. But around six hundred miles up, dead satellites can stay for centuries. By our estimate, that layer can safely hold tens of thousands of these satellites, not the half million that were planned for it.</p><p>There&#x27;s a smarter place to go. A point called L1, nearly a million miles toward the Sun, has constant sunlight and cold space on every side, and anything that breaks just drifts away. The catch is distance. Signals take about five seconds each way. That&#x27;s fine for training AI. It&#x27;s too slow for chatting with it.</p><p>What about building things in space instead of launching them?</p><p>It has started, but it&#x27;s small. A company called Varda has flown factory capsules that make medicine crystals in orbit and bring them home. Mining asteroids is still a dream. The first private attempt, AstroForge&#x27;s Odin probe, lost contact in 2025, and no company has mined an asteroid yet. The Moon is the most promising long term. Launching from the Moon takes about a quarter of the speed needed to leave Earth, so its metal and rock could someday build satellites cheaply. But lunar nights last two weeks, and there&#x27;s no industry there yet. That&#x27;s decades away, not years.</p><p>So, can data centers in space help heal the environment?</p><p>Not yet. Today, the launches and the burning satellites probably do more harm than the water and land they save. Cleaner rocket fuel helps. Methane burns with far less soot than the kerosene most rockets use. Reusable spacecraft, fewer satellites burning up, and someday materials from the Moon could change that math.</p><p>Over the long run, moving the heaviest energy users off the planet could ease the load on Earth. But for now, the fastest way to make AI kinder to the planet is still down here. Clean power, smarter cooling, and more efficient chips.</p><p>So, is it worth it? Here&#x27;s the honest take. Not today, for most uses. On cost, pollution, crowding, and delay, Earth still wins.</p><p>It could become worth it for one narrow job, training big AI models at L1, if three things happen. Launch gets much cheaper. Rockets and satellites get cleaner. And satellites go where crashes can&#x27;t snowball, not six hundred miles up.</p><p>Building with materials from the Moon is the biggest long-term prize, but that&#x27;s decades away. For now, this makes sense as research and small pilots. A million satellites, approved for the riskiest altitude, is getting ahead of the science.</p><p>The physics isn&#x27;t the barrier. The price, the pollution, and the crowding are. And all three can be solved, if we&#x27;re careful about how we go.</p></div></details>
+  </div>
   <div class="pick">
    <div class="row" id="qWhat">
     <button type="button" data-q="ws">My workstation</button>
@@ -108,6 +116,10 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
     <button type="button" data-q="b1g">1 GW B200 campus</button>
     <button type="button" data-q="earth">All data centers on Earth today</button>
     <button type="button" data-q="spacex">SpaceX's plan (120 GW)</button>
+   </div>
+   <div class="row" id="qRad">
+    <button type="button" data-t="35">Cool radiator (35 °C loop)</button>
+    <button type="button" data-t="72">Hot radiator, like the video (67 °C panel)</button>
    </div>
    <div class="row" id="qOrbit">
     <button type="button" data-o="leo">Low Earth orbit, 620 mi up</button>
@@ -217,6 +229,7 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
    <li>Shadow time from the orbit geometry: Earth's shadow treated as a cylinder, with beta the angle between the sun and the orbit plane. Above about 60–70° beta a sun-synchronous dawn-dusk orbit sees no shadow at all.</li>
    <li>Solar array sized for end of life (about 5 years): 1,361 W/m² sunlight × cell efficiency × 85% packing × 88% aging × 97% pointing. Power used in shadow goes through the battery at 65% round-trip; direct use at 85%.</li>
    <li>Radiator: two-sided white panel (emissivity 0.88, absorbs 20% of sunlight), kept edge-on to the sun, 85% fin efficiency, panel 5 °C cooler than the coolant. It also absorbs Earth's infrared (237 W/m²) and reflected sunlight, by view factor at the chosen altitude.</li>
+   <li>Radiator presets: the cool loop runs coolant at 35 °C; the hot preset runs it at 72 °C so the panel sits near 340 K (67 °C), which matches the 1,320 W/m² from both faces in the video's own simulator. Hotter radiators are smaller, but the GPUs on the same loop run hotter too.</li>
    <li>Every watt the machine uses ends up as heat, plus 8% power-conversion loss. At light load a bypass valve sends coolant around the radiator so the loop does not freeze or over-cool. GPU temperature = coolant + the cold plate's rise, which grows with the GPU's size: about 17 °C for a 300 W card, 28 °C for a 700 W H200 and 35 °C for a 1,000 W B200 at full load (10 °C + 2.5 °C per 100 W of rated power, scaled by how hard it is working).</li>
    <li>Battery: lithium-ion at 150 Wh/kg, sized for the shadow at the chosen depth of discharge (LEO batteries cycle about 15 times a day, so 20–40% is usual), and never less than 10 minutes of reserve.</li>
    <li>Mass: solar array 3 kg/m², radiator 6 kg/m², the computer itself 25 kg, or 13 kg per kW for big servers, with fans and air coolers removed, cold plates and pump 4 kg plus loop fluid, structure and radio 10 kg plus 15%. Rough estimates for comparing options, not a spacecraft design.</li>
@@ -260,7 +273,7 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
     </fieldset>
     <fieldset>
      <legend>Design choices</legend>
-     <label>Coolant at the radiator <output id="oTc"></output><input type="range" id="tc" min="10" max="70" step="1" value="35"></label>
+     <label>Coolant at the radiator <output id="oTc"></output><input type="range" id="tc" min="10" max="90" step="1" value="35"></label>
      <label>Solar cell efficiency <output id="oEff"></output><input type="range" id="eff" min="18" max="34" step="1" value="30"></label>
      <label>Battery depth of discharge per orbit <output id="oDod"></output><input type="range" id="dod" min="15" max="80" step="5" value="30"></label>
      <label>Radiator size vs. needed <output id="oRadM"></output><input type="range" id="radM" min="-40" max="60" step="5" value="0"></label>
@@ -770,6 +783,7 @@ const quick = {ws: ['ws', '1'], rack: ['h200', 'x4'], h100: ['h200', '100000000'
 function markQuick() {
   const m = Object.keys(machines).find(k => ['gpuN', 'gpuW', 'cpuW', 'othW'].every((id, j) => +$(id).value === machines[k][j]));
   for (const b of document.querySelectorAll('#qWhat button')) { const [qm, qs] = quick[b.dataset.q]; b.setAttribute('aria-pressed', qm === m && qs === $('scale').value); }
+  for (const b of document.querySelectorAll('#qRad button')) b.setAttribute('aria-pressed', b.dataset.t === $('tc').value);
   const isL1 = $('orbit').value === 'l1';
   for (const b of document.querySelectorAll('#qOrbit button')) b.setAttribute('aria-pressed', (b.dataset.o === 'l1') === isL1);
   $('shadow').disabled = isL1;
@@ -788,6 +802,7 @@ function setOrbit(o) {
   else if ($('kShell').value === 'l1') { $('kShell').value = '975'; $('kN').value = kShells[975][1]; }
   render();
 }
+$('qRad').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.t; if (!t) return; $('tc').value = t; render(); });
 $('qOrbit').addEventListener('click', e => { const o = e.target.closest('button')?.dataset.o; if (o) setOrbit(o); });
 $('shadow').addEventListener('change', () => { if ($('orbit').value !== 'l1') setOrbit('leo'); });
 $('relays').addEventListener('change', () => { render(); kRender(); });
