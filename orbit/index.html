@@ -206,7 +206,7 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
   <h2 id="costHead">What it costs</h2>
   <p class="lede" id="costSay"></p>
   <div class="scroll"><table class="ctab"><thead><tr><th></th><th>On Earth</th><th>In space, today's rockets</th><th>In space, if Starship hits its target</th></tr></thead><tbody id="costT"></tbody></table></div>
-  <p class="cmp">Rough estimates, not quotes. Computers: about $15k for the workstation, $5k for the gaming PC, $300k per H200 server and $500k per B200 server. On Earth: about $11 million per MW to build, and 5 years of power at 7¢ per kWh with 30% cooling overhead. In space: launch about $3,000 per kg on today's reusable rockets and $300 per kg if Starship reaches its goals (about 3.5× more to reach L1), plus solar panels, radiator, frame and radio at about $29 per watt today or $15 per watt mass-produced, and batteries at about $1,500 per kWh for space-grade lithium-ion today or $300 per kWh mass-produced, sized by the simulator (bigger when the orbit passes through Earth's shadow). Battery weight is already in the launch cost. Satellites last about 5 years and cannot be repaired.</p>
+  <p class="cmp">Rough estimates, not quotes. Computers: about $15k for the workstation, $5k for the gaming PC, $300k per H200 server and $500k per B200 server. On Earth: about $11 million per MW to build, split roughly 30% building and land, 45% power (grid hookup, UPS batteries with 5–15 minutes of runtime, diesel generators) and 25% cooling (chillers, AC, cooling towers, liquid cooling), plus 5 years of power at 7¢ per kWh with 30% extra for cooling. In space: launch about $3,000 per kg on today's reusable rockets and $300 per kg if Starship reaches its goals (about 3.5× more to reach L1), plus solar panels, radiator, frame and radio at about $29 per watt today or $15 per watt mass-produced, and batteries at about $1,500 per kWh for space-grade lithium-ion today or $300 per kWh mass-produced, sized by the simulator (bigger when the orbit passes through Earth's shadow). Battery weight is already in the launch cost. Satellites last about 5 years and cannot be repaired.</p>
  </div>
 </section>
 
@@ -727,7 +727,8 @@ const money = x => x >= 1e12 ? `$${fmt(x / 1e12, 1)} trillion` : x >= 1e9 ? `$${
 function drawCost(p, s, N, machineW, rl, sL1, sNear, key) {
   const W = machineW * N, mkg = s.mass * N, l1 = p.orbit === 'l1';
   const it = (PRICE[key] ?? 25 * machineW) * N;
-  const build = 11 * W, power = W * 1.3 * 8760 * 5 / 1000 * 0.07;
+  const shell = 3.3 * W, backup = 4.95 * W, cool = 2.75 * W;          // $11 per W in all: building 30%, power and backup 45%, cooling 25%
+  const build = shell + backup + cool, power = W * 1.3 * 8760 * 5 / 1000 * 0.07;
   const lift = !l1 ? 1 : rl.on ? (sL1.mass * (1 - rl.share) * 3.5 + sNear.mass * rl.share) / (sL1.mass * (1 - rl.share) + sNear.mass * rl.share) : 3.5;
   const launchNow = mkg * 3000 * lift, launchSoon = mkg * 300 * lift;
   const hwNow = 29 * W, hwSoon = 15 * W;
@@ -735,15 +736,17 @@ function drawCost(p, s, N, machineW, rl, sL1, sNear, key) {
   const earth = it + build + power, now = it + launchNow + hwNow + batNow, soon = it + launchSoon + hwSoon + batSoon;
   const rows = [
     ['Computers', it, it, it],
-    ['Building, power hookup and cooling', build, null, null],
-    ['Electricity for 5 years', power, 0, 0],
+    ['Building and land', shell, null, null],
+    ['Power: grid hookup, UPS batteries, generators', backup, null, null],
+    ['Cooling: chillers, AC, cooling towers', cool, null, null],
+    ['Electricity for 5 years, including cooling', power, 0, 0],
     [`Launch${l1 ? (rl.on ? ' to L1 and low orbit' : ' to L1') : ''}, ${kg(mkg)}`, null, launchNow, launchSoon],
     ['Solar panels, radiator, frame, radio', null, hwNow, hwSoon],
-    [`Batteries, ${energy(s.Ebat * N)}`, null, batNow, batSoon],
+    [`Batteries for shadow and spikes, ${energy(s.Ebat * N)}`, null, batNow, batSoon],
     ['Total', earth, now, soon],
     ['Per kW of computers', earth / W * 1000, now / W * 1000, soon / W * 1000],
   ];
-  $('costT').innerHTML = rows.map(([n, ...v], i) => `<tr class="${i === 6 ? 'tot' : i === 7 ? 'per' : ''}"><td>${n}</td>${v.map(x => `<td>${x == null ? '—' : x === 0 ? 'free sunlight' : money(x)}</td>`).join('')}</tr>`).join('');
+  $('costT').innerHTML = rows.map(([n, ...v], i) => `<tr class="${i === 8 ? 'tot' : i === 9 ? 'per' : ''}"><td>${n}</td>${v.map(x => `<td>${x == null ? '—' : x === 0 ? 'free sunlight' : money(x)}</td>`).join('')}</tr>`).join('');
   $('costHead').textContent = `In space this costs about ${fmt(now / earth, 1)}× as much today`;
   $('costSay').textContent = `If Starship reaches its launch-price goal, it drops to about ${fmt(soon / earth, 1)}× the cost of building on Earth. The computers cost the same either way; the difference is launch and the satellite around them.`;
 }
