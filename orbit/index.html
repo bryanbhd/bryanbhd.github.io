@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data centers in orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#070b16;--pn:#0f1628;--ln:#1f2a44;--ink:#e9edf6;--mu:#9aa6bd;--hot:#ff6b5a;--cold:#5ad1e6;--sol:#4f7cff;--sun:#fff1c2}
+body{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,28px);margin-bottom:14px}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mu);max-width:68ch;margin:10px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stage{background:radial-gradient(circle at 30% 40%,#121b35,#070b16 70%);border-radius:18px;position:relative;overflow:hidden}
+#orb{width:100%;display:block;aspect-ratio:1/0.82}
+.live{position:absolute;left:14px;bottom:12px;right:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mu)}
+.live b{color:var(--ink);font-weight:600}
+form{display:grid;gap:14px}
+fieldset{border:1px solid var(--ln);border-radius:14px;padding:12px 14px 14px;margin:0;display:grid;gap:10px}
+legend{padding:0 6px;color:var(--mu);font-size:14px}
+label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px;align-items:center}
+label output{font-weight:600;font-variant-numeric:tabular-nums}
+label input[type=range],label select{grid-column:1/-1}
+input[type=range]{width:100%;height:32px;accent-color:var(--cold);margin:0}
+select{font:16px Inter,sans-serif;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px;min-height:44px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 15px Inter,sans-serif;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--cold);background:#123040}
+:focus-visible{outline:2px solid var(--cold);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--ln);border-radius:14px;overflow:hidden}
+.fig{background:var(--pn);padding:16px}
+.fig span{display:block;color:var(--mu);font-size:14px}
+.fig b{display:block;font:700 clamp(26px,3.4vw,34px)/1.1 Sora,sans-serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.fig small{color:var(--mu);font-size:13px}
+.fig.sol b{color:var(--sol)}.fig.rad b{color:var(--cold)}.fig.warn b{color:var(--hot)}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart svg{width:100%;height:240px;display:block}
+.chart p{color:var(--mu);font-size:14px;margin:6px 0 0}
+.verdict{font-size:17px;margin:0 0 18px;max-width:80ch}
+.verdict strong{color:var(--hot)}
+#scaleSvg{width:100%;height:auto;display:block;background:var(--pn);border-radius:14px}
+ul.notes{color:var(--mu);font-size:15px;padding-left:20px;columns:2 320px;column-gap:40px;margin:0}
+ul.notes li{margin-bottom:8px;break-inside:avoid}
+.alt{background:#0b1222}
+.kbig{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:18px}
+.kbig span{font:700 clamp(56px,9vw,96px)/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.kbig small{font-size:17px;color:var(--mu);max-width:36ch}
+.kbig.bad span{color:var(--hot)}.kbig.ok span{color:var(--cold)}
+.kbars{display:grid;gap:10px;margin-bottom:20px;position:relative}
+.kbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px}
+.kbar i{display:block;height:22px;border-radius:4px;background:var(--hot)}
+.kbar i.ok{background:var(--cold)}
+.kbar .track{position:relative;background:var(--pn);border-radius:4px}
+.kbar .one{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);opacity:.7}
+.kbar b{text-align:end;font-variant-numeric:tabular-nums}
+.kbar.cur{font-weight:600}
+input:disabled,select:disabled{opacity:.4}
+.ksteps{border-collapse:collapse;width:100%;font-size:15px}
+.ksteps td{padding:8px 10px 8px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+.ksteps td:last-child{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ksteps tr:last-child td{border:0;font-weight:600}
+details summary{cursor:pointer;font:600 20px/1.3 Sora,Inter,sans-serif;padding:12px 0;min-height:44px;list-style-position:inside}
+details[open] summary{margin-bottom:12px}
+.pick{display:grid;gap:12px;margin:22px 0 26px}
+.pick .row{align-items:center}
+label.inline{display:flex;gap:10px;align-items:center;margin-inline-start:auto}
+label.inline select{width:auto;grid-column:auto}
+@media(max-width:600px){.live{position:static;padding:8px 14px 12px}}
+h2.sub{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+.hero .figs{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.hero .fig b{font-size:clamp(20px,2.2vw,26px)}
+.cmp{color:var(--mu);font-size:15px;margin:12px 0 0}
+.cmp b{color:var(--ink)}
+label.chk{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);font-size:15px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--cold);margin:0}
+label.chk:has(input:disabled){opacity:.45;cursor:default}
+.ctab{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;font-variant-numeric:tabular-nums}
+.ctab th,.ctab td{padding:10px 12px;border-bottom:1px solid var(--ln);text-align:end}
+.ctab th:first-child,.ctab td:first-child{text-align:start;color:var(--mu)}
+.ctab th{font-weight:600;font-size:14px;color:var(--mu)}
+.ctab tr.tot td{font-weight:700;color:var(--ink);font-size:17px;border-bottom:0}
+.ctab tr.per td{color:var(--mu);font-size:14px}
+.scroll{overflow-x:auto;max-width:100%}
+h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:500;margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<section class="band">
+ <div class="wrap">
+  <h1>Data centers in orbit</h1>
+  <p class="lede">Pick something to fly and an orbit. The picture shows the solar panels and radiator it needs, drawn to scale.</p>
+  <div class="pick">
+   <div class="row" id="qWhat">
+    <button type="button" data-q="ws">My workstation</button>
+    <button type="button" data-q="desk">Gaming PC (RTX 5090)</button>
+    <button type="button" data-q="rack">Rack of 4 H200 servers</button>
+    <button type="button" data-q="b100">100 MW data center</button>
+    <button type="button" data-q="b1g">1 GW B200 campus</button>
+    <button type="button" data-q="earth">All data centers on Earth today</button>
+    <button type="button" data-q="spacex">SpaceX's plan (120 GW)</button>
+   </div>
+   <div class="row" id="qOrbit">
+    <button type="button" data-o="leo">Low Earth orbit, 620 mi up</button>
+    <button type="button" data-o="l1">Sun–Earth L1, 930,000 mi away</button>
+    <label class="chk"><input type="checkbox" id="shadow"> Earth's shadow</label>
+    <label class="chk"><input type="checkbox" id="relays"> Earth relays</label>
+    <label class="inline">Units<select id="units"><option value="ft">Feet and miles</option><option value="m">Meters and kilometers</option></select></label>
+   </div>
+  </div>
+  <div class="hero">
+   <div class="stage">
+    <svg id="orb" viewBox="0 0 400 328" role="img" aria-label="Orbit seen from above the orbit plane, sun to the left, Earth's shadow to the right"></svg>
+    <div class="live" aria-live="off"><span>Minute <b id="lMin">0</b></span><span id="lSun">In sunlight</span><span>Coolant <b id="lCool">–</b></span><span>Battery <b id="lBat">–</b></span></div>
+   </div>
+   <div>
+    <h2 id="head" class="sub">What it takes</h2>
+    <div class="figs" id="figs"></div>
+    <p class="cmp" id="cmp"></p>
+   </div>
+  </div>
+  <h2 id="scaleHead" class="cap" style="margin-top:28px">To scale, next to a person</h2>
+   <svg id="scaleSvg" viewBox="0 0 1000 360" role="img" aria-label="Satellite drawn to scale beside a 1.8 metre person"></svg>
+ </div>
+</section>
+
+<section class="band" id="kessler">
+ <div class="wrap">
+  <h2 id="kHead">Will a collision start a chain reaction?</h2>
+  <p class="lede">When two satellites crash, the pieces can hit dead satellites that can no longer steer. The number below is how many more crashes each crash causes. Under 1, it fizzles out. Over 1, it snowballs.</p>
+  <div>
+   <div>
+    <div class="row" id="kDC" style="margin-bottom:14px">
+     <button type="button" data-dc="filing">SpaceX's million-satellite plan</button>
+     <button type="button" data-dc="b200:100000000">100 MW data center</button>
+     <button type="button" data-dc="b200:1000000000">1 GW campus</button>
+     <button type="button" data-dc="b200:47000000000">All data centers on Earth</button>
+    </div>
+    <p id="kDCsay" class="lede" style="margin:0 0 16px"></p>
+    <div class="kbig"><span id="kR0">–</span><small id="kSay"></small></div>
+    <div id="kBars" class="kbars"></div>
+    <h3 class="cap" style="margin:22px 0 8px">Most satellites each shell can hold before crashes snowball</h3>
+    <div class="scroll"><table class="ctab"><thead><tr><th>Shell</th><th>Most it can hold</th><th>Planned here</th><th>Room left</th></tr></thead><tbody id="kCap"></tbody></table></div>
+    <p class="cmp" id="kCapSay"></p>
+   </div>
+  </div>
+  <details>
+   <summary>Show the math</summary>
+   <div class="hero">
+    <div>
+    <div class="scroll"><table class="ksteps"><tbody id="kSteps"></tbody></table></div>
+    </div>
+   <form id="kf" autocomplete="off">
+    <fieldset>
+     <legend>The shell</legend>
+     <label>Satellites come from<select id="kSrc"><option value="filing">SpaceX's filing: 800 m² each</option><option value="dc">The data center set up above</option></select></label>
+     <label>Power per satellite <output id="okP"></output><input type="range" id="kP" min="10" max="500" step="10" value="120"></label>
+     <label>Shell<select id="kShell"><option value="550">About 550 km: up to 200,000 satellites</option><option value="700">About 700 km: up to 500,000 satellites</option><option value="975" selected>About 950–1,000 km: up to 500,000 satellites</option><option value="l1">Sun–Earth L1 halo: 1,000,000 satellites</option></select></label>
+     <label>Satellites in the shell <output id="okN"></output><input type="range" id="kN" min="10000" max="1000000" step="10000" value="500000"></label>
+     <label>Fail and stay up dead <output id="okDead"></output><input type="range" id="kDead" min="0.01" max="5" step="0.01" value="1"></label>
+     <label>Shell thickness <output id="okDh"></output><input type="range" id="kDh" min="20" max="200" step="5" value="50"></label>
+    </fieldset>
+    <fieldset>
+     <legend>The satellites and the debris</legend>
+     <label>Satellite surface <output id="okA"></output><input type="range" id="kA" min="50" max="2000" step="10" value="800"></label>
+     <label>That surface counts<select id="kFaces"><option value="one">One face of a flat panel</option><option value="both" selected>Both faces</option></select></label>
+     <label>Lethal pieces per crash <output id="okF"></output><input type="range" id="kF" min="20" max="2000" step="10" value="100"></label>
+     <label>Closing speed <output id="okV"></output><input type="range" id="kV" min="2" max="15" step="0.5" value="10"></label>
+    </fieldset>
+    <fieldset>
+     <legend>How fast it falls</legend>
+     <label>Dead satellite's life at 500 km <output id="okT5"></output><input type="range" id="kT5" min="0.25" max="5" step="0.25" value="1"></label>
+     <label>Life multiplies per 100 km up <output id="okX"></output><input type="range" id="kX" min="1.5" max="4" step="0.1" value="3"></label>
+     <label>Debris falls faster than a satellite by <output id="okFr"></output><input type="range" id="kFr" min="1" max="30" step="1" value="5"></label>
+     <label>Debris spreads over <output id="okSp"></output><input type="range" id="kSp" min="20" max="600" step="10" value="300"></label>
+    </fieldset>
+   </form>
+   </div>
+  </details>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>One orbit, minute by minute</h2>
+  <p class="verdict" id="verdict"></p>
+  <div class="charts">
+   <div class="chart"><svg id="cT" aria-label="Coolant and GPU temperature over one orbit"></svg><p>Coolant (blue) and hottest GPU (red) over one orbit; grey band is Earth's shadow. Dashed line: 87 °C, today's peak on the top Blackwell.</p></div>
+   <div class="chart"><svg id="cB" aria-label="Battery charge over one orbit"></svg><p>Battery charge. It must refill in sunlight before the next shadow.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="cost">
+ <div class="wrap">
+  <h2 id="costHead">What it costs</h2>
+  <p class="lede" id="costSay"></p>
+  <div class="scroll"><table class="ctab"><thead><tr><th></th><th>On Earth</th><th>In space, today's rockets</th><th>In space, if Starship hits its target</th></tr></thead><tbody id="costT"></tbody></table></div>
+  <p class="cmp">Rough estimates, not quotes. Computers: about $15k for the workstation, $5k for the gaming PC, $300k per H200 server and $500k per B200 server. On Earth: about $11 million per MW to build, and 5 years of power at 7¢ per kWh with 30% cooling overhead. In space: launch about $3,000 per kg on today's reusable rockets and $300 per kg if Starship reaches its goals (about 3.5× more to reach L1), plus solar panels, radiator, frame and radio at about $29 per watt today or $15 per watt mass-produced. Satellites last about 5 years and cannot be repaired.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>How it is worked out</h2>
+  <ul class="notes">
+   <li>Shadow time from the orbit geometry: Earth's shadow treated as a cylinder, with beta the angle between the sun and the orbit plane. Above about 60–70° beta a sun-synchronous dawn-dusk orbit sees no shadow at all.</li>
+   <li>Solar array sized for end of life (about 5 years): 1,361 W/m² sunlight × cell efficiency × 85% packing × 88% aging × 97% pointing. Power used in shadow goes through the battery at 65% round-trip; direct use at 85%.</li>
+   <li>Radiator: two-sided white panel (emissivity 0.88, absorbs 20% of sunlight), kept edge-on to the sun, 85% fin efficiency, panel 5 °C cooler than the coolant. It also absorbs Earth's infrared (237 W/m²) and reflected sunlight, by view factor at the chosen altitude.</li>
+   <li>Every watt the machine uses ends up as heat, plus 8% power-conversion loss. At light load a bypass valve sends coolant around the radiator so the loop does not freeze or over-cool. GPU temperature = coolant + the cold plate's rise, which grows with the GPU's size: about 17 °C for a 300 W card, 28 °C for a 700 W H200 and 35 °C for a 1,000 W B200 at full load (10 °C + 2.5 °C per 100 W of rated power, scaled by how hard it is working).</li>
+   <li>Battery: lithium-ion at 150 Wh/kg, sized for the shadow at the chosen depth of discharge (LEO batteries cycle about 15 times a day, so 20–40% is usual), and never less than 10 minutes of reserve.</li>
+   <li>Mass: solar array 3 kg/m², radiator 6 kg/m², the computer itself 25 kg, or 13 kg per kW for big servers, with fans and air coolers removed, cold plates and pump 4 kg plus loop fluid, structure and radio 10 kg plus 15%. Rough estimates for comparing options, not a spacecraft design.</li>
+   <li>Presets, at full load: RTX PRO 5000 Blackwell 300 W, RTX 5090 575 W, H200 SXM 700 W, B200 about 1,000 W per GPU; the H200 and B200 servers add two server CPUs and about 2–3.5 kW of networking, NVSwitch, memory and drives (about 10.2 and 14.3 kW in all, the vendors' maximum system power for DGX-class servers). A rack of 4 H200 servers is about 41 kW.</li>
+   <li>Chain reaction: R₀ = lethal pieces per crash × (dead satellites per km³ × average target area × distance a piece flies × share of its time in the shell). Starting values: 1% of satellites stay up dead, SpaceX's 800 m² satellites, 100 lethal pieces per crash, 10 km/s, a dead satellite's life of 1 year at 500 km tripling every 100 km. It ignores the debris already in orbit and pieces too small to track, both of which make it worse.</li>
+   <li>Also built in: a tumbling flat plate shows on average a quarter of its total surface, so if 800 m² counts both faces the target is 200 m², not 400; light fragments fall several times faster than a whole satellite; and a crash throws pieces hundreds of km above and below the shell, so they spend only part of their time in it. The values used (5× faster, 300 km spread) are rough guesses to show the size of each effect.</li>
+   <li>Sun–Earth L1 halo: about 1.5 million km (930,000 mi) toward the Sun, always in sunlight, and Earth is so small from there that the radiator sees cold deep space on both faces. A halo orbit takes about 6 months; the charts show 6 hours of steady running. For collisions, dead satellites and debris drift away from L1 within about 3 months (it cannot hold anything that stops steering), relative speeds are about 0.2 km/s, and the halo region is taken as about 1 million km across. A few-second signal delay and the laser link back to Earth are the real limits there.</li>
+   <li>All data centers on Earth: about 415 TWh of electricity in 2024 (IEA estimate), an average of about 47 GW; drawn here as B200 servers. SpaceX's full plan, 1 million satellites at about 120 kW each, is about 120 GW.</li>
+   <li>L1 plus Earth relays: a share of the computing (20% unless changed) runs on satellites in a 550 km dawn-dusk orbit for interactive work and as relays for the L1 traffic; the rest stays at L1. Sizes, mass and cost blend the two. Relays do not shorten the 5-second trip to L1, they only make the link easier; low delay comes from the computing near Earth.</li>
+   <li>Rack, data-center and campus scales copy the chosen machine until its compute power reaches the target, then multiply areas, battery and mass. Launches assume about 100 t to orbit each. Comparison sizes: basketball court 437 m², American football field with end zones 5,350 m², Central Park about 3.4 km².</li>
+  </ul>
+ </div>
+</section>
+
+
+<section class="band alt">
+ <div class="wrap">
+  <details>
+   <summary>Fine-tune the numbers</summary>
+   <form id="f" autocomplete="off">
+    <fieldset>
+     <legend>The machine</legend>
+     <div class="row" id="mPresets">
+      <button type="button" data-m="ws" aria-pressed="true">My workstation: 2× RTX PRO 5000</button>
+      <button type="button" data-m="desk" aria-pressed="false">RTX 5090 desktop</button>
+      <button type="button" data-m="h200" aria-pressed="false">H200 server: 8× H200</button>
+      <button type="button" data-m="b200" aria-pressed="false">B200 server: 8× B200</button>
+     </div>
+     <label>GPUs <output id="oGpuN"></output><input type="range" id="gpuN" min="0" max="8" step="1" value="2"></label>
+     <label>Each GPU at full load <output id="oGpuW"></output><input type="range" id="gpuW" min="100" max="1500" step="10" value="300"></label>
+     <label>CPU <output id="oCpuW"></output><input type="range" id="cpuW" min="50" max="1000" step="10" value="280"></label>
+     <label>Drives, memory, board <output id="oOthW"></output><input type="range" id="othW" min="30" max="6000" step="10" value="200"></label>
+     <label>Workload<select id="work"><option value="steady">Steady full load</option><option value="burst">Batch bursts: 10 min busy, 10 min idle</option><option value="idle">Mostly idle</option></select></label>
+     <label>Scale<select id="scale"><option value="1">One machine</option><option value="x4">Rack of 4 of these machines</option><option value="120000">Rack-scale system (NVL72 class), 120 kW</option><option value="100000000">Data center, 100 MW</option><option value="1000000000">AI campus, 1 GW</option><option value="47000000000">All data centers on Earth today, about 47 GW</option><option value="120000000000">SpaceX's plan, about 120 GW (1 million satellites)</option></select></label>
+    </fieldset>
+    <fieldset>
+     <legend>The orbit</legend>
+     <label>Orbit<select id="orbit"><option value="dd">Dawn-dusk sun-synchronous, 1,000 km (620 mi)</option><option value="nm">Noon-midnight sun-synchronous, 1,000 km (620 mi)</option><option value="i30">30° inclined, 550 km (340 mi)</option><option value="l1">Sun–Earth L1 halo, 1.5 million km (930,000 mi)</option><option value="custom">Custom</option></select></label>
+     <label>Altitude <output id="oAlt"></output><input type="range" id="alt" min="300" max="2000" step="10" value="1000"></label>
+     <label>With Earth relays, share of computing near Earth <output id="oShare"></output><input type="range" id="relayShare" min="5" max="80" step="5" value="20"></label>
+     <label>Sun angle to the orbit plane (beta) <output id="oBeta"></output><input type="range" id="beta" min="0" max="90" step="1" value="80"></label>
+    </fieldset>
+    <fieldset>
+     <legend>Design choices</legend>
+     <label>Coolant at the radiator <output id="oTc"></output><input type="range" id="tc" min="10" max="70" step="1" value="35"></label>
+     <label>Solar cell efficiency <output id="oEff"></output><input type="range" id="eff" min="18" max="34" step="1" value="30"></label>
+     <label>Battery depth of discharge per orbit <output id="oDod"></output><input type="range" id="dod" min="15" max="80" step="5" value="30"></label>
+     <label>Radiator size vs. needed <output id="oRadM"></output><input type="range" id="radM" min="-40" max="60" step="5" value="0"></label>
+    </fieldset>
+   </form>
+  </details>
+ </div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const SIG = 5.670374e-8, RE = 6371, MU = 398600.4418, SUN = 1361, EIR = 237;
+const EPS = 0.88, ABS = 0.2, FIN = 0.85, CONV = 1.08;
+const machines = {ws:[2,300,280,200], desk:[1,575,170,100], h200:[8,700,700,3900], b200:[8,1000,700,5600]};
+const orbits = {dd:[1000,80], nm:[1000,0], i30:[550,20], l1:[1000,90]};
+const ids = ['units','gpuN','gpuW','cpuW','othW','work','scale','orbit','alt','beta','tc','eff','dod','radM'];
+const fmt = (x, d=0) => x.toLocaleString('en-US', {maximumFractionDigits:d, minimumFractionDigits:d});
+const US = () => document.getElementById('units').value === 'ft';
+const area = m2 => US()
+  ? (m2 < 1e5 ? `${fmt(m2 * 10.764)} sq ft` : `${fmt(m2 / 2.59e6, m2 < 2.59e7 ? 2 : 0)} sq mi`)
+  : (m2 < 1e5 ? `${fmt(m2, m2 < 100 ? 1 : 0)} m²` : `${fmt(m2 / 1e6, m2 < 1e7 ? 2 : 0)} km²`);
+const kg = x => US() ? (x < 2000 ? `${fmt(x * 2.2046)} lb` : `${fmt(x * 0.0011023)} US tons`) : (x < 2000 ? `${fmt(x)} kg` : `${fmt(x / 1000)} t`);
+const power = w => (w = Math.round(w)) < 1e6 ? `${fmt(w / 1000, w < 1e4 ? 2 : 0)} kW` : w < 1e9 ? `${fmt(w / 1e6, 0)} MW` : `${fmt(w / 1e9, w < 1e10 ? 2 : 0)} GW`;
+const energy = wh => wh < 1e6 ? `${fmt(wh / 1000, wh < 1e4 ? 2 : 0)} kWh` : wh < 1e9 ? `${fmt(wh / 1e6, 1)} MWh` : `${fmt(wh / 1e9, 1)} GWh`;
+
+function inputs() {
+  const p = {};
+  for (const i of ids) p[i] = $(i).type === 'range' ? +$(i).value : $(i).value;
+  return p;
+}
+
+function loadAt(p, tMin) {
+  let g = p.gpuW, c = p.cpuW;
+  if (p.work === 'idle' || (p.work === 'burst' && Math.floor(tMin / 10) % 2 === 1)) { g = 30; c = p.cpuW * 0.3; }
+  return {gpu: g, total: p.gpuN * g + c + p.othW};
+}
+
+function size(p) {
+  const l1 = p.orbit === 'l1';
+  const a = RE + p.alt, T = l1 ? 6 * 3600 : 2 * Math.PI * Math.sqrt(a ** 3 / MU);   // L1: show 6 hours of a ~6-month halo
+  const bs = Math.asin(RE / a), b = p.beta * Math.PI / 180;
+  const fe = l1 ? 0 : b < bs ? Math.acos(Math.min(1, Math.sqrt(p.alt ** 2 + 2 * RE * p.alt) / (a * Math.cos(b)))) / Math.PI : 0;
+  const Te = fe * T, Td = T - Te;
+  const P = (p.gpuN * p.gpuW + p.cpuW + p.othW) * CONV;          // bus power at design (full) load
+  const Psa = (P * Te / 0.65 + P * Td / 0.85) / Td;               // array output needed
+  const Asa = Psa / (SUN * p.eff / 100 * 0.85 * 0.88 * 0.97);
+  const Ebat = Math.max((P / 0.85) * (Te / 3600) / (p.dod / 100), (P / 0.85) * (10 / 60) / 0.8);
+  const phi = Math.asin(RE / a), F = l1 ? 0 : (phi - Math.sin(phi) * Math.cos(phi)) / Math.PI;   // L1: Earth is a tiny dot
+  const qAlbDay = ABS * 0.3 * SUN * F * 0.6, qIR = EPS * EIR * F;
+  const qEnv = qIR + qAlbDay * (Td / T);
+  const Tr = p.tc + 273.15 - 5;
+  const net = EPS * SIG * Tr ** 4 - qEnv;
+  const Aneed = net > 0 ? P / (2 * FIN * net) : Infinity;
+  const Arad = Aneed * (1 + p.radM / 100);
+  const mSa = Asa * 3, mRad = Arad * 6, mBat = Ebat / 150, mLoop = 4 + 1.5 * Arad, mWs = Math.max(25, 13 * P / CONV / 1000);
+  const mass = (mSa + mRad + mBat + mLoop + mWs) * 1.15 + 10;
+  return {l1, a, T, fe, Te, Td, P, Psa, Asa, Ebat, F, qIR, qAlbDay, Arad, Aneed, net, mass, mSa, mRad, mBat, mWs};
+}
+
+function gpuRise(w, rated) {           // cold-plate temperature rise, °C: bigger GPUs get bigger plates
+  return (10 + 0.025 * rated) * (w / rated);
+}
+function simulate(p, s) {
+  if (!isFinite(s.Arad)) return null;
+  const C = 25 * 700 + s.mRad * 900 + (2 + 1.5 * s.Arad) * 3000 + 4 * 900;   // J/K
+  const dt = 5, Tmin = s.T / 60, n = Math.round(s.T / dt);
+  const set = p.tc + 273.15;
+  let Tc = set, soc = s.Ebat;
+  const shadowFrom = (0.5 - s.fe / 2) * s.T, shadowTo = (0.5 + s.fe / 2) * s.T;   // shadow centred mid-orbit
+  const out = [];
+  for (let k = 0; k < 6; k++) {
+    for (let i = 0; i < n; i++) {
+      const t = i * dt, tMin = (k * s.T + t) / 60;
+      const dark = s.fe > 0 && t >= shadowFrom && t < shadowTo;
+      const L = loadAt(p, tMin), Pb = L.total * CONV;
+      const qe = s.qIR + (dark ? 0 : s.qAlbDay);
+      const Tr = Tc - 5;
+      let qout = 2 * FIN * s.Arad * (EPS * SIG * Tr ** 4 - qe);
+      if (Tc < set - 2) qout = Math.min(qout, Pb);              // bypass valve: stop over-cooling at light load
+      Tc += (Pb - qout) * dt / C;
+      if (dark) soc -= Pb / 0.85 * dt / 3600;
+      else soc = Math.min(s.Ebat, soc + Math.max(0, s.Psa - Pb / 0.85) * 0.765 * dt / 3600);
+      soc = Math.max(0, soc);
+      if (k === 5 && i % 6 === 0) out.push({m: t / 60, cool: Tc - 273.15, gpu: Tc - 273.15 + gpuRise(L.gpu, p.gpuW), soc: soc / s.Ebat * 100, dark});
+    }
+  }
+  return {pts: out, Tmin, shadowFrom: shadowFrom / 60, shadowTo: shadowTo / 60};
+}
+
+/* ---------- orbit picture ---------- */
+const orb = $('orb');
+let anim = {s: null, sim: null, t0: performance.now()};
+function drawL1(p, s) {
+  const cx = 225, cy = 164, ro = 44;
+  orb.innerHTML = `
+   <defs><radialGradient id="sg"><stop offset="0" stop-color="#fff7d6"/><stop offset="1" stop-color="#ffd76a"/></radialGradient>
+   <linearGradient id="ea" x1="0" x2="1"><stop offset="0" stop-color="#3a8fd6"/><stop offset="1" stop-color="#16406e"/></linearGradient></defs>
+   <circle cx="-30" cy="${cy}" r="90" fill="url(#sg)"/><text x="12" y="${cy + 110}" fill="var(--mu)" font-size="12">Sun</text>
+   <line x1="60" x2="350" y1="${cy}" y2="${cy}" stroke="var(--sun)" stroke-opacity=".25" stroke-dasharray="4 6"/>
+   <circle cx="350" cy="${cy}" r="13" fill="url(#ea)"/><text x="350" y="${cy + 44}" text-anchor="middle" fill="#dce9ff" font-size="12">Earth</text>
+   <circle cx="${cx}" cy="${cy}" r="3" fill="var(--ink)"/><text x="${cx}" y="${cy + ro + 34}" text-anchor="middle" fill="var(--mu)" font-size="12">L1</text>
+   <ellipse cx="${cx}" cy="${cy}" rx="${ro}" ry="${ro}" fill="none" stroke="var(--ln)" stroke-width="3"/>
+   <text x="12" y="20" fill="var(--mu)" font-size="12">Always in sunlight</text>
+   <text x="12" y="36" fill="var(--mu)" font-size="12">${US() ? '930,000 mi' : '1.5 million km'} from Earth, not to scale</text>
+   ${swarm(p, cx, cy, ro, true)}
+   ${relayRing(p, 350, cy)}
+   <g id="sat"><rect x="-5" y="-5" width="10" height="10" rx="1.5" fill="#d8dde8"/><rect x="-22" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="7" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="-2" y="5" width="4" height="12" fill="var(--cold)"/></g>`;
+  anim.geo = {cx, cy, ro};
+}
+function drawOrbit(p, s) {
+  if (p.orbit === 'l1') return drawL1(p, s);
+  const cx = 185, cy = 164, Re = 70, ro = Re * (1 + 3.2 * p.alt / RE);
+  const half = s.fe * Math.PI;              // shadow arc centred on the anti-sun side (right)
+  const x1 = cx + ro * Math.cos(-half), y1 = cy + ro * Math.sin(-half), x2 = cx + ro * Math.cos(half), y2 = cy + ro * Math.sin(half);
+  const rays = [-60, -30, 0, 30, 60].map(d => `<line x1="0" y1="${cy + d * 1.6}" x2="${cx - Re - 18}" y2="${cy + d * 1.6}" stroke="var(--sun)" stroke-opacity=".22" stroke-width="1.5"/>`).join('');
+  orb.innerHTML = `
+   <defs><linearGradient id="ea" x1="0" x2="1"><stop offset="0" stop-color="#3a8fd6"/><stop offset="1" stop-color="#16406e"/></linearGradient>
+   <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+   ${rays}
+   <circle cx="12" cy="${cy}" r="10" fill="var(--sun)"/><text x="12" y="${cy - 16}" text-anchor="middle" fill="var(--mu)" font-size="11">Sun</text>
+   <rect x="${cx}" y="${cy - Re}" width="${400 - cx}" height="${2 * Re}" fill="url(#sh)"/>
+   <circle cx="${cx}" cy="${cy}" r="${ro}" fill="none" stroke="var(--ln)" stroke-width="3"/>
+   ${s.fe > 0 ? `<path d="M${x1} ${y1} A${ro} ${ro} 0 ${half > Math.PI / 2 ? 1 : 0} 1 ${x2} ${y2}" fill="none" stroke="#2a3350" stroke-width="6" stroke-linecap="round"/>` : ''}
+   <circle cx="${cx}" cy="${cy}" r="${Re}" fill="url(#ea)"/>
+   <path d="M${cx} ${cy - Re} A${Re} ${Re} 0 0 1 ${cx} ${cy + Re} Z" fill="#000" fill-opacity=".45"/>
+   <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#dce9ff" font-size="13" font-weight="600">Earth</text>
+   <text x="${cx + ro + 8 > 330 ? 330 : cx + ro + 8}" y="${cy - 6}" fill="var(--mu)" font-size="12" text-anchor="${cx + ro + 8 > 330 ? 'end' : 'start'}">${s.fe > 0 ? 'shadow' : ''}</text>
+   <text x="12" y="20" fill="var(--mu)" font-size="12">${s.fe > 0 ? `${fmt(s.Te / 60)} of ${fmt(s.T / 60)} min in shadow` : `In sunlight the whole ${fmt(s.T / 60)}-min orbit`}</text>
+   <text x="12" y="36" fill="var(--mu)" font-size="12">Top view; height drawn ×3</text>
+   ${swarm(p, cx, cy, ro)}
+   <g id="sat"><rect x="-5" y="-5" width="10" height="10" rx="1.5" fill="#d8dde8"/><rect x="-22" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="7" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="-2" y="5" width="4" height="12" fill="var(--cold)"/></g>
+   <g id="l1mark" style="cursor:pointer" role="button" aria-label="Show the Sun–Earth L1 view"><rect x="0" y="${cy - 34}" width="66" height="84" fill="transparent"/><circle cx="42" cy="${cy}" r="10" fill="none" stroke="var(--ink)" stroke-opacity=".5" stroke-dasharray="3 3"/><circle cx="42" cy="${cy}" r="3" fill="var(--ink)"/><text x="42" y="${cy - 16}" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">L1</text><text x="4" y="${cy + 26}" fill="var(--mu)" font-size="10">${US() ? '930,000 mi' : '1.5M km'}</text><text x="4" y="${cy + 39}" fill="var(--mu)" font-size="10">tap to view</text></g>`;
+  anim.geo = {cx, cy, ro};
+}
+
+function fleet(p) {                    // satellites needed for the chosen machine and scale
+  const machineW = p.gpuN * p.gpuW + p.cpuW + p.othW;
+  const N = p.scale[0] === 'x' ? +p.scale.slice(1) : +p.scale > 1 ? +p.scale / machineW : 1;
+  const per = (+(document.getElementById('kP')?.value) || 120) * 1000;
+  return N > 1 ? Math.max(1, Math.round(machineW * N / per)) : 1;
+}
+function relayInfo(p) {                 // L1 plus a share of computing on relay satellites in low Earth orbit
+  const on = p.orbit === 'l1' && $('relays').checked;
+  return {on, share: on ? +$('relayShare').value / 100 : 0};
+}
+function relayRing(p, ex, ey) {
+  const r = relayInfo(p); if (!r.on) return '<g id="relayring"></g>';
+  const n = Math.round(fleet(p) * r.share), dots = Math.min(n, 18);
+  let g = '';
+  for (let i = 0; i < dots; i++) { const a = i / dots * 2 * Math.PI; g += `<circle cx="${(ex + 24 * Math.cos(a)).toFixed(1)}" cy="${(ey + 24 * Math.sin(a)).toFixed(1)}" r="2" fill="var(--cold)"/>`; }
+  return `<g style="pointer-events:none">${[-14, 0, 14].map(d => `<line x1="${ex - 108}" y1="${ey + d}" x2="${ex - 28}" y2="${ey + d / 2}" stroke="var(--hot)" stroke-opacity=".6" stroke-dasharray="2 4"/>`).join('')}</g>` +
+    `<g id="relayring" style="pointer-events:none">${g}</g><text x="388" y="${ey - 36}" text-anchor="end" fill="var(--cold)" font-size="11">relays near Earth</text>`;
+}
+function swarm(p, cx, cy, ro, cloud = false) {
+  const rl = relayInfo(p), total = fleet(p);
+  const n = cloud && rl.on ? Math.max(1, Math.round(total * (1 - rl.share))) : total;
+  if (n <= 1) return '<g id="swarm"></g><text x="388" y="20" text-anchor="end" fill="var(--ink)" font-size="13" font-weight="600">1 satellite</text>';
+  const lg = Math.log10(n), band = Math.max(0, 4.5 * (lg - 2.5));     // ring thickens into a band as the fleet grows
+  const dots = Math.min(n, cloud ? 260 : 380, Math.max(12, Math.round(10 * lg * lg))), each = n / dots;   // more dots for bigger fleets
+  let g = '';
+  for (let i = 0; i < dots; i++) {
+    const a = (i + (cloud ? ((i * 0.618) % 1) * 0.6 : 0)) / dots * 2 * Math.PI;
+    const r = ro + (((i * 37) % 29) / 28 - 0.5) * (cloud ? 30 : 2 * band);
+    g += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="1.8" fill="#e6eaf2"/>`;
+  }
+  return `<g id="swarm" style="pointer-events:none">${g}</g><text x="388" y="20" text-anchor="end" fill="var(--ink)" font-size="15" font-weight="600">${fmt(total)} satellites</text>` +
+    (cloud && rl.on ? `<text x="388" y="36" text-anchor="end" fill="var(--mu)" font-size="12">${fmt(n)} at L1 · ${fmt(total - n)} near Earth</text>` : '') +
+    (each > 1.05 ? `<text x="388" y="${cloud && rl.on ? 52 : 36}" text-anchor="end" fill="var(--mu)" font-size="12">${fmt(dots)} dots, each ≈ ${fmt(each)}</text>` : '');
+}
+function tick(now) {
+  const {s, sim, geo} = anim;
+  if (s && geo) {
+    const frac = ((((now - anim.t0) / 14000) % 1) + 1) % 1;   // rAF time can precede t0          // one orbit every 14 s
+    const ang = Math.PI - frac * 2 * Math.PI;            // start on the sun side, go round
+    const sat = $('sat');
+    const sw = $('swarm'); if (sw) sw.setAttribute('transform', `rotate(${frac * 360} ${geo.cx} ${geo.cy})`);
+    const rr = $('relayring'); if (rr && geo.cy) rr.setAttribute('transform', `rotate(${frac * 360 * 6} 350 ${geo.cy})`);
+    if (sat) sat.setAttribute('transform', `translate(${geo.cx + geo.ro * Math.cos(ang)} ${geo.cy - geo.ro * Math.sin(ang)})`);
+    const m = frac * s.T / 60;
+    $('lMin').textContent = fmt(m);
+    if (sim) {
+      const pt = sim.pts[Math.min(sim.pts.length - 1, Math.floor(frac * sim.pts.length))];
+      $('lSun').textContent = pt.dark ? 'In shadow' : 'In sunlight';
+      $('lCool').textContent = fmt(pt.cool, 1) + ' °C';
+      $('lBat').textContent = fmt(pt.soc) + '%';
+      for (const c of document.querySelectorAll('.cursor')) c.setAttribute('x1', c.dataset.x0 * 1 + frac * c.dataset.w), c.setAttribute('x2', c.dataset.x0 * 1 + frac * c.dataset.w);
+    }
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tick);
+}
+
+/* ---------- charts ---------- */
+function chart(svg, sim, series, yMin, yMax, unit, refLine) {
+  const W = svg.clientWidth || 500, H = 240, L = 44, R = 10, Tp = 12, B = 28;
+  const x = m => L + (m / sim.Tmin) * (W - L - R), y = v => Tp + (1 - (v - yMin) / (yMax - yMin)) * (H - Tp - B);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const ticks = 4, grid = [];
+  for (let i = 0; i <= ticks; i++) {
+    const v = yMin + (yMax - yMin) * i / ticks;
+    grid.push(`<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ln)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" fill="var(--mu)" font-size="12">${fmt(v)}${unit}</text>`);
+  }
+  const shade = sim.shadowTo > sim.shadowFrom ? `<rect x="${x(sim.shadowFrom)}" y="${Tp}" width="${x(sim.shadowTo) - x(sim.shadowFrom)}" height="${H - Tp - B}" fill="#2a3350" fill-opacity=".7"/>` : '';
+  const lines = series.map(([k, col]) => `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${sim.pts.map(pt => `${x(pt.m).toFixed(1)},${y(Math.max(yMin, Math.min(yMax, pt[k]))).toFixed(1)}`).join(' ')}"/>`).join('');
+  const ref = refLine != null && refLine < yMax ? `<line x1="${L}" x2="${W - R}" y1="${y(refLine)}" y2="${y(refLine)}" stroke="var(--hot)" stroke-dasharray="5 5" stroke-opacity=".7"/>` : '';
+  const xt = [0, 0.25, 0.5, 0.75, 1].map(f => `<text x="${x(f * sim.Tmin)}" y="${H - 8}" text-anchor="middle" fill="var(--mu)" font-size="12">${fmt(f * sim.Tmin)} min</text>`).join('');
+  svg.innerHTML = grid.join('') + shade + ref + lines + xt + `<line class="cursor" data-x0="${L}" data-w="${W - L - R}" x1="${L}" x2="${L}" y1="${Tp}" y2="${H - B}" stroke="var(--ink)" stroke-opacity=".5"/>`;
+}
+
+/* ---------- to-scale drawing ---------- */
+const refs = [[437, 'basketball court', 28.7, 15.2], [5350, 'American football field', 109.7, 48.8], [3.41e6, 'Central Park, New York', 4000, 860], [5.9e7, 'Manhattan', 21600, 3700]];
+function person(x, base, k) {           // a 1.8 m person at k px per metre
+  const h = 1.8 * k, lab = US() ? '6 ft person' : '1.8 m person';
+  if (h >= 6) return `<g transform="translate(${x} ${base})" fill="#c9d1e0"><circle cx="0" cy="${-1.68 * k}" r="${0.12 * k}"/><rect x="${-0.2 * k}" y="${-1.54 * k}" width="${0.4 * k}" height="${0.7 * k}" rx="${0.08 * k}"/><rect x="${-0.17 * k}" y="${-0.86 * k}" width="${0.14 * k}" height="${0.86 * k}"/><rect x="${0.03 * k}" y="${-0.86 * k}" width="${0.14 * k}" height="${0.86 * k}"/></g><text x="${Math.min(x, 1000 - 50)}" y="${base - h - 8}" text-anchor="middle" fill="var(--mu)" font-size="13">${lab}</text>`;
+  return `<line x1="${x}" x2="${x}" y1="${base}" y2="${base - Math.max(h, 0.6)}" stroke="#fff" stroke-width="2"/><line x1="${x}" x2="${x}" y1="${base - 8}" y2="${base - (x > 700 ? 150 : 60)}" stroke="var(--mu)" stroke-dasharray="3 3"/><text x="${x > 700 ? x - 6 : x + 6}" y="${base - (x > 700 ? 156 : 66)}" text-anchor="${x > 700 ? 'end' : 'start'}" fill="var(--mu)" font-size="13">${lab}, to scale: ${h < 1 ? 'under one pixel' : fmt(h, 1) + ' px'} tall</text>`;
+}
+function drawBig(s, N) {
+  const svg = $('scaleSvg'), A = (s.Asa + (isFinite(s.Arad) ? s.Arad : 0)) * N;
+  const ref = A < 2e4 ? refs[0] : A < 2e6 ? refs[1] : A < 4e7 ? refs[2] : refs[3];
+  const side = Math.sqrt(A), sol = s.Asa * N / A;
+  const k = Math.min(300 / side, 560 / Math.max(side, ref[2]));
+  const x0 = 30, base = 330, w = side * k;
+  const rx = x0 + w + 60, rw = ref[2] * k, rh = Math.max(2, ref[3] * k);
+  $('scaleHead').textContent = `To scale, next to ${ref[1].startsWith('Central') ? 'Central Park' : ref[1] === 'Manhattan' ? 'Manhattan' : (/^[AEIOU]/.test(ref[1]) ? 'an ' : 'a ') + ref[1]}`;
+  svg.innerHTML = `
+   <rect x="${x0}" y="${base - w}" width="${w}" height="${w * sol}" fill="var(--sol)"/>
+   <rect x="${x0}" y="${base - w + w * sol}" width="${w}" height="${w * (1 - sol)}" fill="var(--cold)" fill-opacity=".85"/>
+   <text x="${x0 + 10}" y="${base - w + 24}" fill="#fff" font-size="16" font-weight="600">Solar ${area(s.Asa * N)}</text>
+   <text x="${x0 + 10}" y="${base - 12}" fill="#04202a" font-size="16" font-weight="600">Radiator ${isFinite(s.Arad) ? area(s.Arad * N) : '—'}</text>
+   <rect x="${rx}" y="${base - rh}" width="${Math.min(rw, 1000 - rx - 10)}" height="${rh}" fill="#3f8f4f"/>
+   <text x="${rx}" y="${base - rh - 10}" fill="var(--ink)" font-size="15">${ref[1]}</text>
+   <text x="${rx}" y="${base + 22}" fill="var(--mu)" font-size="14">Panels ≈ ${fmt(A / ref[0], A / ref[0] < 10 ? 1 : 0)} × this (${area(ref[0])}), all panels shown as one square</text>
+   ${person(Math.min(rx + rw + 40, 960), base, k)}`;
+}
+function drawScale(s, N = 1) {
+  if (N > 1) return drawBig(s, N);
+  $('scaleHead').textContent = 'To scale, next to a person';
+  const svg = $('scaleSvg');
+  const wingH = 2.2, wingL = s.Asa / 2 / wingH, body = 0.7, gap = 0.3;               // metres
+  const radH = 1.2, radL = isFinite(s.Arad) ? s.Arad / radH : 0;                   // radiator hangs below the wings
+  const satW = Math.max(wingL * 2 + body, radL), satH = wingH + gap + radH;
+  const spanM = satW + 1.6;                                                          // + the person and some room
+  const k = Math.min(880 / spanM, 270 / Math.max(satH, 1.9));                       // px per metre
+  const base = 322, left = (1000 - spanM * k) / 2, cx = left + satW * k / 2, top = base - satH * k;
+  const bx = cx - body * k / 2, by = top + (wingH - body) * k / 2;
+  const rw = radL * k, rh = radH * k, rx = cx - rw / 2, ry = top + (wingH + gap) * k;
+  const cells = (x, y, w, h) => { let g = ''; const n = Math.max(1, Math.round(w / (0.5 * k))); for (let i = 1; i < n; i++) g += `<line x1="${x + w * i / n}" x2="${x + w * i / n}" y1="${y}" y2="${y + h}" stroke="#203a8a" stroke-width="1"/>`; return g; };
+  const radLabel = `Radiator ${isFinite(s.Arad) ? area(s.Arad) : '—'}`;
+  const inside = rw > radLabel.length * 8.5 + 16 && rh > 26;
+  const px = Math.min(975, Math.max(left + (satW + 0.9) * k, inside ? 0 : rx + rw + 10 + radLabel.length * 8.5 + 40));
+  const unit = US() ? 0.9144 : 1, unitLab = US() ? '3 ft' : '1 m';
+  svg.innerHTML = `
+   <line x1="0" x2="1000" y1="${base}" y2="${base}" stroke="var(--ln)"/>
+   <rect x="${bx + body * k / 2 - 3}" y="${by + body * k}" width="6" height="${ry - by - body * k}" fill="#8a93a6"/>
+   <rect x="${bx - wingL * k}" y="${top}" width="${wingL * k}" height="${wingH * k}" fill="var(--sol)"/>${cells(bx - wingL * k, top, wingL * k, wingH * k)}
+   <rect x="${bx + body * k}" y="${top}" width="${wingL * k}" height="${wingH * k}" fill="var(--sol)"/>${cells(bx + body * k, top, wingL * k, wingH * k)}
+   <rect x="${bx}" y="${by}" width="${body * k}" height="${body * k}" rx="4" fill="#d8dde8"/>
+   ${body * k > 80 ? `<text x="${cx}" y="${by + body * k / 2 + 5}" text-anchor="middle" fill="#1b2233" font-size="13">computer</text>` : `<text x="${cx}" y="${by - 8}" text-anchor="middle" fill="var(--mu)" font-size="13">computer</text>`}
+   <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="var(--cold)"/>
+   <text x="${bx - wingL * k}" y="${top - 10}" fill="var(--ink)" font-size="15">Solar array ${area(s.Asa)}</text>
+   <text x="${inside ? cx : rx + rw + 10}" y="${ry + rh / 2 + 5}" text-anchor="${inside ? 'middle' : 'start'}" fill="${inside ? '#04202a' : 'var(--ink)'}" font-size="15" font-weight="600">${radLabel}</text>
+   ${person(px, base, k)}
+   <line x1="${left}" x2="${left + unit * k}" y1="${base + 18}" y2="${base + 18}" stroke="var(--mu)" stroke-width="2"/>
+   <line x1="${left}" x2="${left}" y1="${base + 13}" y2="${base + 23}" stroke="var(--mu)" stroke-width="2"/><line x1="${left + unit * k}" x2="${left + unit * k}" y1="${base + 13}" y2="${base + 23}" stroke="var(--mu)" stroke-width="2"/>
+   <text x="${left + unit * k + 8}" y="${base + 23}" fill="var(--mu)" font-size="13">${unitLab}</text>`;
+}
+
+/* ---------- render ---------- */
+function render() {
+  const p = inputs();
+  $('oGpuN').textContent = p.gpuN; $('oGpuW').textContent = p.gpuW + ' W'; $('oCpuW').textContent = p.cpuW + ' W';
+  $('oOthW').textContent = p.othW + ' W'; $('oAlt').textContent = US() ? fmt(p.alt * 0.6214) + ' mi' : fmt(p.alt) + ' km'; $('oBeta').textContent = p.beta + '°';
+  $('alt').disabled = $('beta').disabled = p.orbit === 'l1';
+  if (p.orbit === 'l1') $('oAlt').textContent = US() ? '930,000 mi' : '1.5 million km';
+  $('oTc').textContent = p.tc + ' °C'; $('oEff').textContent = p.eff + '%'; $('oDod').textContent = p.dod + '%';
+  $('oRadM').textContent = (p.radM > 0 ? '+' : '') + p.radM + '%';
+  const rl = relayInfo(p), sL1 = size(p), sNear = rl.on ? size({...p, orbit: 'dd', alt: 550, beta: 80}) : null;
+  const mix = k => rl.on ? sL1[k] * (1 - rl.share) + sNear[k] * rl.share : sL1[k];
+  const s = rl.on ? {...sL1, Asa: mix('Asa'), Arad: mix('Arad'), Ebat: mix('Ebat'), mass: mix('mass'), mBat: mix('mBat'), Psa: mix('Psa'), net: sL1.net} : sL1;
+  const sim = simulate(p, sL1);
+  $('relays').disabled = p.orbit !== 'l1';
+  $('oShare').textContent = $('relayShare').value + '%';
+  const machineW = p.gpuN * p.gpuW + p.cpuW + p.othW;
+  const N = p.scale[0] === 'x' ? +p.scale.slice(1) : +p.scale > 1 ? +p.scale / machineW : 1;
+  const target = machineW * N;                   // copies of this machine
+  const total = (s.Asa + (isFinite(s.Arad) ? s.Arad : 0)) * N;
+  $('head').textContent = isFinite(s.Arad)
+    ? `${area(total)} of panels to run ${power(N > 1 ? target : s.P)}${N > 1 ? ' of computers' : ''}`
+    : `The radiator cannot work at ${p.tc} °C here`;
+  const tons = s.mass * N / 1000;
+  const figs = [
+    ['sol', 'Solar array', area(s.Asa * N), `${power(s.Psa * N)} at end of life`],
+    ['rad', 'Radiator, both faces', isFinite(s.Arad) ? area(s.Arad * N) : 'too cold', isFinite(s.Arad) ? `sheds ${US() ? fmt(s.P / s.Arad / 10.764) + ' W per sq ft' : fmt(s.P / s.Arad) + ' W per m²'} of panel` : 'raise the coolant temperature'],
+    ['', 'Battery', energy(s.Ebat * N), kg(s.mBat * N)],
+    s.l1 ? (rl.on ? ['', 'Delay to users', '≈ 0.01 s', `${100 - rl.share * 100}% of the work runs at L1: ≈ 5 s each way`] : ['', 'Delay to users', '≈ 5 s', 'each way, light time from L1; fine for training, slow for chat']) : ['', 'Shadow per orbit', fmt(s.Te / 60) + ' min', `of a ${fmt(s.T / 60)}-min orbit`],
+    ['', 'Total mass', '≈ ' + kg(s.mass * N), N > 1 ? `≈ ${fmt(Math.max(1, Math.ceil(tons / 100)))} launches at 100 metric tons each` : `the computer ${kg(s.mWs)} of it`],
+  ];
+  if (N > 1) figs.splice(4, 0, ['', 'Machines', fmt(N), `${fmt(machineW)} W each`]);
+  if (window.kReady) drawCost(p, s, N, machineW, rl, sL1, sNear, Object.keys(machines).find(k => ['gpuN', 'gpuW', 'cpuW', 'othW'].every((id, j) => +$(id).value === machines[k][j])));
+  const EARTH_W = 47e9, PLAN_W = 1e6 * 120e3, pct = target / EARTH_W * 100;
+  const pctTxt = pct >= 1 ? fmt(pct, pct < 10 ? 1 : 0) + '%' : pct >= 0.1 ? fmt(pct, 1) + '%' : pct >= 0.001 ? fmt(pct, 3) + '%' : 'a tiny fraction';
+  $('cmp').innerHTML = Math.abs(target - PLAN_W) / PLAN_W < 0.01
+    ? `This is <b>SpaceX's full plan</b>: 1 million satellites at about 120 kW, <b>${fmt(PLAN_W / EARTH_W, 1)}×</b> all the data-center power on Earth today (about 47 GW).`
+    : (pct >= 99 && pct <= 101
+      ? 'This is about <b>all the data-center power on Earth today</b> (about 47 GW).'
+      : `That's <b>${pctTxt}</b> of all the data-center power on Earth today (about 47 GW).`)
+      + ` SpaceX's full plan, 1 million satellites at about 120 kW, is about 120 GW, <b>${fmt(PLAN_W / EARTH_W, 1)}×</b> Earth's total.`;
+  $('figs').innerHTML = figs.map(([c, a, b, d]) => `<div class="fig ${c}"><span>${a}</span><b>${b}</b><small>${d}</small></div>`).join('');
+  anim.s = s; anim.sim = sim;
+  drawOrbit(p, s);
+  drawScale(s, N);
+  if (sim) {
+    const hi = Math.max(...sim.pts.map(x => x.gpu)), lo = Math.min(...sim.pts.map(x => x.cool));
+    const minSoc = Math.min(...sim.pts.map(x => x.soc));
+    const maxSoc = Math.max(...sim.pts.map(x => x.soc));
+    chart($('cT'), sim, [['cool', 'var(--cold)'], ['gpu', 'var(--hot)']], Math.floor(Math.min(lo, 0) / 10) * 10, Math.max(100, Math.ceil(hi / 10) * 10), '°', 87);
+    chart($('cB'), sim, [['soc', 'var(--sol)']], 0, 100, '%');
+    const parts = [`The hottest GPU reaches <strong>${fmt(hi)} °C</strong> and the coolant swings ${fmt(lo, 1)}–${fmt(Math.max(...sim.pts.map(x => x.cool)), 1)} °C.`];
+    parts.push(hi > 90 ? 'That is above the GPUs\' comfort zone: make the radiator bigger or the coolant colder.' : hi > 87 ? 'Slightly above today\'s peak on Earth.' : 'Below the 87 °C peak your workstation\'s top GPU hits on Earth today, because every GPU sits on the same cold loop.');
+    parts.push(s.fe > 0 ? `The battery bottoms out at ${fmt(minSoc)}%${maxSoc < 98 ? ' and does not refill: the solar array is too small for this workload' : ' and refills before the next shadow'}.` : 'No shadow, so the battery only covers spikes and safe mode.');
+    $('verdict').innerHTML = parts.join(' ');
+  } else {
+    $('cT').innerHTML = ''; $('cB').innerHTML = '';
+    $('verdict').textContent = 'At this coolant temperature the radiator absorbs more heat from Earth than it can radiate. Raise the coolant temperature.';
+  }
+  try { localStorage.setItem('orbit-sim', JSON.stringify(p)); } catch (e) {}
+  if (window.kReady) kRender();
+  if (window.markQuick) window.markQuick();
+}
+
+function markMachine(key) { for (const b of document.querySelectorAll('#mPresets button')) b.setAttribute('aria-pressed', b.dataset.m === key); }
+
+$('mPresets').addEventListener('click', e => {
+  const k = e.target.closest('button')?.dataset.m; if (!k) return;
+  ['gpuN', 'gpuW', 'cpuW', 'othW'].forEach((id, i) => $(id).value = machines[k][i]);
+  markMachine(k); render();
+});
+$('orbit').addEventListener('change', () => { const o = orbits[$('orbit').value]; if (o) { $('alt').value = o[0]; $('beta').value = o[1]; } render(); });
+$('f').addEventListener('input', e => {
+  if (e.target.id === 'alt' || e.target.id === 'beta') $('orbit').value = 'custom';
+  if (['gpuN', 'gpuW', 'cpuW', 'othW'].includes(e.target.id)) markMachine('');
+  if (e.target.id !== 'orbit') render();
+});
+$('f').addEventListener('submit', e => e.preventDefault());
+
+try {
+  const saved = JSON.parse(localStorage.getItem('orbit-sim') || 'null');
+  if (saved) { for (const i of ids) if (saved[i] != null) $(i).value = saved[i]; markMachine(Object.keys(machines).find(k => machines[k].every((v, j) => v == saved[['gpuN', 'gpuW', 'cpuW', 'othW'][j]])) || ''); }
+} catch (e) {}
+
+render();
+const ro = new ResizeObserver(() => { if (anim.sim) { chart($('cT'), anim.sim, [['cool', 'var(--cold)'], ['gpu', 'var(--hot)']], Math.floor(Math.min(Math.min(...anim.sim.pts.map(x => x.cool)), 0) / 10) * 10, Math.max(100, Math.ceil(Math.max(...anim.sim.pts.map(x => x.gpu)) / 10) * 10), '°', 87); chart($('cB'), anim.sim, [['soc', 'var(--sol)']], 0, 100, '%'); } });
+ro.observe($('cT'));
+requestAnimationFrame(tick);
+
+/* ---------- chain reaction (R0) ---------- */
+const kShells = {550: [550, 200000], 700: [700, 500000], 975: [975, 500000], l1: [-1, 1000000]};
+const L1 = {across: 1e6, life: 0.25, v: 0.2};   // halo region km across, years a dead satellite stays, km/s closing speed
+const kIds = ['kSrc','kP','kShell','kN','kDead','kDh','kA','kFaces','kF','kV','kT5','kX','kFr','kSp'];
+const sci = x => { if (!isFinite(x)) return '∞'; if (x === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); return e >= -2 && e <= 4 ? fmt(x, x < 10 ? 2 : 0) : `${fmt(x / 10 ** e, 1)}×10${String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`; };
+function kin() { const q = {}; for (const i of kIds) q[i] = $(i).tagName === 'SELECT' ? $(i).value : +$(i).value; return q; }
+function r0(q, alt, n) {
+  if (alt < 0) {                                                         // L1: dead satellites and debris drift away in months
+    const V = 4 / 3 * Math.PI * (L1.across / 2) ** 3, rho = n * q.kDead / 100 / V;
+    const A = q.kA * (q.kFaces === 'both' ? 0.25 : 0.5) * 1e-6, life = L1.life, fragLife = life;
+    const dist = L1.v * 3.156e7 * fragLife, share = 1, hits = rho * A * dist;
+    return {l1: true, V, rho, A, life, fragLife, dist, share, hits, R0: q.kF * hits};
+  }
+  const r = RE + alt, V = 4 * Math.PI * r * r * q.kDh;                 // shell volume, km³
+  const rho = n * q.kDead / 100 / V;                                     // dead satellites per km³
+  const A = q.kA * (q.kFaces === 'both' ? 0.25 : 0.5) * 1e-6;            // tumbling average cross-section, km²
+  const life = q.kT5 * q.kX ** ((alt - 500) / 100);                      // dead satellite's life, years
+  const fragLife = life / q.kFr;                                         // debris life, years
+  const dist = q.kV * 3.156e7 * fragLife;                                // km a piece travels before it falls
+  const share = Math.min(1, q.kDh / q.kSp);                              // share of its time spent in the shell
+  const hits = rho * A * dist * share;
+  return {V, rho, A, life, fragLife, dist, share, hits, R0: q.kF * hits};
+}
+function kDC() {                                         // satellites built from the machine and scale above
+  const p = inputs(), s = size(p), machineW = p.gpuN * p.gpuW + p.cpuW + p.othW;
+  const N = p.scale[0] === 'x' ? +p.scale.slice(1) : +p.scale > 1 ? +p.scale / machineW : 1;
+  const totalW = machineW * N, perKw = (s.Asa + (isFinite(s.Arad) ? s.Arad : 0)) / (machineW / 1000);
+  return {totalW, perKw, machineW};
+}
+function kRender() {
+  const q = kin(), [alt] = kShells[q.kShell];
+  const dc = q.kSrc === 'dc';
+  for (const i of ['kA', 'kN', 'kFaces']) $(i).disabled = dc;
+  $('kP').disabled = !dc;
+  $('okP').textContent = fmt(q.kP) + ' kW';
+  if (dc) {
+    const d = kDC(), sats = Math.max(1, Math.round(d.totalW / (q.kP * 1000)));
+    q.kA = d.perKw * q.kP; q.kN = sats; q.kFaces = 'one';   // sized from real one-face panel area
+    const rl = relayInfo(inputs());
+    if (rl.on) { q.relayN = Math.round(sats * rl.share); q.kN = sats - q.relayN; }
+    const name = $('mPresets').querySelector('[aria-pressed=true]')?.textContent || 'this machine';
+    const per = q.kP * 1000 / d.machineW;
+    $('kDCsay').textContent = `${power(d.totalW)} of ${name.replace(/:.*/, '').replace(/^My /, 'your ')}s = ${fmt(sats)} satellite${sats > 1 ? 's' : ''} of ${fmt(q.kP)} kW, each about ${fmt(per, per < 10 ? 1 : 0)} server${per >= 1.5 ? 's' : ''} with ${area(q.kA)} of solar panel and radiator. Pick a different one at the top to compare.`;
+  } else $('kDCsay').textContent = '';
+  $('okN').textContent = fmt(q.kN); $('okDead').textContent = fmt(q.kDead, 2) + '%';
+  $('okDh').textContent = fmt(q.kDh) + ' km'; $('okA').textContent = area(q.kA);
+  $('okF').textContent = fmt(q.kF); $('okV').textContent = fmt(q.kV, 1) + ' km/s';
+  $('okT5').textContent = fmt(q.kT5, 2) + ' yr'; $('okX').textContent = '×' + fmt(q.kX, 1);
+  $('okFr').textContent = q.kFr === 1 ? 'same' : '×' + q.kFr; $('okSp').textContent = fmt(q.kSp) + ' km';
+  const k = r0(q, alt, q.kN), bad = k.R0 >= 1;
+  $('kR0').textContent = 'R₀ ≈ ' + sci(k.R0);
+  $('kR0').parentElement.className = 'kbig ' + (bad ? 'bad' : 'ok');
+  const need = q.kDead / k.R0;
+  $('kSay').textContent = bad
+    ? `Each crash causes about ${sci(k.R0)} more. To get below 1, no more than ${need < 0.001 ? '1 in ' + fmt(100 / need) : fmt(need, 3) + '%'} of satellites may die in orbit.`
+    : `Each crash causes ${sci(k.R0)} more on average, so pieces fall before they spread the damage.`;
+  const rows = Object.entries(kShells).map(([key, [h, n]]) => [key, h, r0(q, h, dc || key === q.kShell ? q.kN : n).R0]);
+  if (q.relayN) rows.push(['relay', 550, r0(q, 550, q.relayN).R0]);
+  const lo = -3, hi = 6, pos = v => Math.max(0, Math.min(100, (Math.log10(Math.max(v, 1e-9)) - lo) / (hi - lo) * 100));
+  $('kBars').innerHTML = rows.map(([key, h, v]) => `<div class="kbar ${key === q.kShell ? 'cur' : ''}"><span>${key === 'relay' ? 'Relays, 550 km' : h < 0 ? 'L1 halo' : fmt(h) + ' km'}</span><span class="track"><i class="${v < 1 ? 'ok' : ''}" style="width:${pos(v)}%"></i><span class="one" style="left:${pos(1)}%"></span></span><b>${sci(v)}</b></div>`).join('')
+    + `<div class="kbar"><span></span><small style="color:var(--mu)">Log scale; dashed line is R₀ = 1</small><span></span></div>`;
+  const rough = x => { const e = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1), r = Math.round(x / e) * e; return r >= 1e6 ? fmt(r / 1e6, 1) + ' million' : fmt(r); };
+  const capRows = rows.map(([key, h, v]) => {
+    const per = r0(q, h, 1).R0, max = per > 0 ? 1 / per : Infinity;   // R0 grows in step with the number of satellites
+    const planned = key === 'relay' ? q.relayN : dc ? q.kN : key === q.kShell ? q.kN : kShells[key][1];
+    return [key === 'relay' ? 'Relays, 550 km' : h < 0 ? 'L1 halo' : `${fmt(h)} km (${fmt(h * 0.6214)} mi)`, max, planned];
+  });
+  $('kCap').innerHTML = capRows.map(([n, max, pl]) => `<tr><td>${n}</td><td>${max > 1e12 ? 'effectively unlimited' : 'about ' + rough(max)}</td><td>${fmt(pl)}</td><td style="color:${pl > max ? 'var(--hot)' : 'var(--cold)'}">${pl > max ? fmt(pl / max, pl / max < 10 ? 1 : 0) + '× too many' : max > 1e12 ? 'plenty' : fmt(max / pl, max / pl < 10 ? 1 : 0) + '× headroom'}</td></tr>`).join('');
+  $('kCapSay').textContent = `Each ${fmt(q.kDh)} km shell, with ${fmt(q.kDead, 2)}% of satellites left dead and ${area(q.kA)} satellites. Halve the failures and every limit doubles. Debris already in orbit is not counted, so real limits are lower.`;
+  const steps = [
+    k.l1 ? ['Region volume', `halo region about ${fmt(L1.across)} km across`, sci(k.V) + ' km³'] : ['Shell volume', `4π × (${fmt(RE + alt)} km)² × ${fmt(q.kDh)} km`, sci(k.V) + ' km³'],
+    ['Dead satellites per km³', `${fmt(q.kN)} × ${fmt(q.kDead, 2)}% ÷ volume`, sci(k.rho)],
+    ['Target size, tumbling', `${area(q.kA)} × ${q.kFaces === 'both' ? '¼ (both faces counted)' : '½ (one face)'}`, area(k.A * 1e6)],
+    k.l1 ? ['Life of a dead satellite here', 'L1 is unstable: without steering it drifts off', sci(k.life) + ' yr'] : ['Life of a dead satellite here', `${fmt(q.kT5, 2)} yr × ${fmt(q.kX, 1)} per 100 km`, sci(k.life) + ' yr'],
+    k.l1 ? ['Distance a piece flies', `${fmt(L1.v, 1)} km/s drift × ${sci(k.fragLife)} yr`, sci(k.dist) + ' km'] : ['Distance a piece flies', `${fmt(q.kV, 1)} km/s × ${sci(k.fragLife)} yr of debris life`, sci(k.dist) + ' km'],
+    k.l1 ? ['Share of time in the region', 'debris leaves with everything else', '100%'] : ['Share of time in the shell', `${fmt(q.kDh)} km shell ÷ ${fmt(q.kSp)} km spread`, fmt(k.share * 100, 0) + '%'],
+    ['Hits per piece', 'density × target × distance × share', sci(k.hits)],
+    ['R₀', `${fmt(q.kF)} pieces × hits per piece`, sci(k.R0)],
+  ];
+  $('kSteps').innerHTML = steps.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  const curM = Object.keys(machines).find(k => ['gpuN', 'gpuW', 'cpuW', 'othW'].every((id, j) => +$(id).value === machines[k][j]));
+  for (const b of document.querySelectorAll('#kDC button')) {
+    const v = b.dataset.dc, [m, sc] = v.split(':');
+    b.setAttribute('aria-pressed', v === 'filing' ? !dc : dc && m === curM && sc === $('scale').value);
+  }
+  try { localStorage.setItem('orbit-sim-k2', JSON.stringify(q)); } catch (e) {}
+}
+$('kShell').addEventListener('change', () => { $('kN').value = kShells[$('kShell').value][1]; kRender(); });
+$('kDC').addEventListener('click', e => {
+  const v = e.target.closest('button')?.dataset.dc; if (!v) return;
+  if (v === 'filing') { $('kSrc').value = 'filing'; kRender(); return; }
+  const [m, sc] = v.split(':');
+  ['gpuN', 'gpuW', 'cpuW', 'othW'].forEach((id, i) => $(id).value = machines[m][i]);
+  markMachine(m); $('scale').value = sc; $('kSrc').value = 'dc';
+  render(); kRender();
+});
+$('kf').addEventListener('input', e => { if (e.target.id !== 'kShell') kRender(); if (e.target.id === 'kP') drawOrbit(inputs(), anim.s); });
+$('kf').addEventListener('submit', e => e.preventDefault());
+$('units').addEventListener('change', kRender);
+try { const sv = JSON.parse(localStorage.getItem('orbit-sim-k2') || 'null'); if (sv) for (const i of kIds) if (sv[i] != null) $(i).value = sv[i]; } catch (e) {}
+kRender();
+window.kReady = true;
+
+
+/* ---------- cost ---------- */
+const PRICE = {ws: 15e3, desk: 5e3, h200: 300e3, b200: 500e3};   // per machine, US$
+const money = x => x >= 1e12 ? `$${fmt(x / 1e12, 1)} trillion` : x >= 1e9 ? `$${fmt(x / 1e9, 1)} billion` : x >= 1e6 ? `$${fmt(x / 1e6, 1)}M` : x >= 1e3 ? `$${fmt(x / 1e3, 0)}k` : `$${fmt(x)}`;
+function drawCost(p, s, N, machineW, rl, sL1, sNear, key) {
+  const W = machineW * N, mkg = s.mass * N, l1 = p.orbit === 'l1';
+  const it = (PRICE[key] ?? 25 * machineW) * N;
+  const build = 11 * W, power = W * 1.3 * 8760 * 5 / 1000 * 0.07;
+  const lift = !l1 ? 1 : rl.on ? (sL1.mass * (1 - rl.share) * 3.5 + sNear.mass * rl.share) / (sL1.mass * (1 - rl.share) + sNear.mass * rl.share) : 3.5;
+  const launchNow = mkg * 3000 * lift, launchSoon = mkg * 300 * lift;
+  const hwNow = 29 * W, hwSoon = 15 * W;
+  const earth = it + build + power, now = it + launchNow + hwNow, soon = it + launchSoon + hwSoon;
+  const rows = [
+    ['Computers', it, it, it],
+    ['Building, power hookup and cooling', build, null, null],
+    ['Electricity for 5 years', power, 0, 0],
+    [`Launch${l1 ? (rl.on ? ' to L1 and low orbit' : ' to L1') : ''}, ${kg(mkg)}`, null, launchNow, launchSoon],
+    ['Solar panels, radiator, frame, radio', null, hwNow, hwSoon],
+    ['Total', earth, now, soon],
+    ['Per kW of computers', earth / W * 1000, now / W * 1000, soon / W * 1000],
+  ];
+  $('costT').innerHTML = rows.map(([n, ...v], i) => `<tr class="${i === 5 ? 'tot' : i === 6 ? 'per' : ''}"><td>${n}</td>${v.map(x => `<td>${x == null ? '—' : x === 0 ? 'free sunlight' : money(x)}</td>`).join('')}</tr>`).join('');
+  $('costHead').textContent = `In space this costs about ${fmt(now / earth, 1)}× as much today`;
+  $('costSay').textContent = `If Starship reaches its launch-price goal, it drops to about ${fmt(soon / earth, 1)}× the cost of building on Earth. The computers cost the same either way; the difference is launch and the satellite around them.`;
+}
+/* ---------- quick picker ---------- */
+const quick = {ws: ['ws', '1'], desk: ['desk', '1'], rack: ['h200', 'x4'], h100: ['h200', '100000000'], b100: ['b200', '100000000'], b1g: ['b200', '1000000000'], earth: ['b200', '47000000000'], spacex: ['b200', '120000000000']};
+function markQuick() {
+  const m = Object.keys(machines).find(k => ['gpuN', 'gpuW', 'cpuW', 'othW'].every((id, j) => +$(id).value === machines[k][j]));
+  for (const b of document.querySelectorAll('#qWhat button')) { const [qm, qs] = quick[b.dataset.q]; b.setAttribute('aria-pressed', qm === m && qs === $('scale').value); }
+  const isL1 = $('orbit').value === 'l1';
+  for (const b of document.querySelectorAll('#qOrbit button')) b.setAttribute('aria-pressed', (b.dataset.o === 'l1') === isL1);
+  $('shadow').disabled = isL1;
+  $('shadow').checked = !isL1 && (anim.s ? anim.s.fe > 0 : $('orbit').value === 'nm');
+  $('shadow').parentElement.title = isL1 ? 'L1 never passes behind Earth' : '';
+}
+$('qWhat').addEventListener('click', e => {
+  const q = quick[e.target.closest('button')?.dataset.q]; if (!q) return;
+  ['gpuN', 'gpuW', 'cpuW', 'othW'].forEach((id, i) => $(id).value = machines[q[0]][i]);
+  markMachine(q[0]); $('scale').value = q[1]; render();
+});
+function setOrbit(o) {
+  if (o === 'leo') o = $('shadow').checked ? 'nm' : 'dd';
+  $('orbit').value = o; $('alt').value = orbits[o][0]; $('beta').value = orbits[o][1];
+  if (o === 'l1') { $('kShell').value = 'l1'; $('kN').value = kShells.l1[1]; }
+  else if ($('kShell').value === 'l1') { $('kShell').value = '975'; $('kN').value = kShells[975][1]; }
+  render();
+}
+$('qOrbit').addEventListener('click', e => { const o = e.target.closest('button')?.dataset.o; if (o) setOrbit(o); });
+$('shadow').addEventListener('change', () => { if ($('orbit').value !== 'l1') setOrbit('leo'); });
+$('relays').addEventListener('change', () => { render(); kRender(); });
+$('relayShare').addEventListener('input', () => { render(); kRender(); });
+$('units').addEventListener('change', render);
+orb.addEventListener('click', e => { if (e.target.closest('#l1mark')) $('qOrbit').querySelector('[data-o=l1]').click(); });
+window.markQuick = markQuick;
+render();
+}
+</script>
+</body>
+</html>
