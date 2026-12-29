@@ -146,6 +146,7 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
      <button type="button" data-dc="b200:47000000000">All data centers on Earth</button>
     </div>
     <p id="kDCsay" class="lede" style="margin:0 0 16px"></p>
+    <div class="row" id="kShellQ" style="margin:4px 0 10px"><button type="button" data-s="550">550 km</button><button type="button" data-s="700">700 km</button><button type="button" data-s="975">975 km</button><button type="button" data-s="l1">L1 halo</button></div>
     <div class="kbig"><span id="kR0">–</span><small id="kSay"></small></div>
     <div id="kBars" class="kbars"></div>
     <h3 class="cap" style="margin:22px 0 8px">Most satellites each shell can hold before crashes snowball</h3>
@@ -668,9 +669,12 @@ function kRender() {
   $('kR0').textContent = 'R₀ ≈ ' + sci(k.R0);
   $('kR0').parentElement.className = 'kbig ' + (bad ? 'bad' : 'ok');
   const need = q.kDead / k.R0;
+  const where = alt < 0 ? 'At the Sun–Earth L1 halo' : `At about ${fmt(alt)} km (${fmt(alt * 0.6214)} mi)`;
   $('kSay').textContent = bad
-    ? `Each crash causes about ${sci(k.R0)} more. To get below 1, no more than ${need < 0.001 ? '1 in ' + fmt(100 / need) : fmt(need, 3) + '%'} of satellites may die in orbit.`
-    : `Each crash causes ${sci(k.R0)} more on average, so pieces fall before they spread the damage.`;
+    ? `${where}, each crash causes about ${sci(k.R0)} more. To get below 1 here, no more than ${need < 0.001 ? '1 in ' + fmt(100 / need) : fmt(need, 3) + '%'} of satellites may die in orbit, or fly lower or at L1: see the table below.`
+    : `${where}, each crash causes ${sci(k.R0)} more on average, so pieces fall before they spread the damage.`;
+  $('kR0').title = where;
+  for (const b of document.querySelectorAll('#kShellQ button')) b.setAttribute('aria-pressed', b.dataset.s === q.kShell);
   const rows = Object.entries(kShells).map(([key, [h, n]]) => [key, h, r0(q, h, dc || key === q.kShell ? q.kN : n).R0]);
   if (q.relayN) rows.push(['relay', 550, r0(q, 550, q.relayN).R0]);
   const lo = -3, hi = 6, pos = v => Math.max(0, Math.min(100, (Math.log10(Math.max(v, 1e-9)) - lo) / (hi - lo) * 100));
@@ -703,6 +707,7 @@ function kRender() {
   try { localStorage.setItem('orbit-sim-k2', JSON.stringify(q)); } catch (e) {}
 }
 $('kShell').addEventListener('change', () => { $('kN').value = kShells[$('kShell').value][1]; kRender(); });
+$('kShellQ').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.s; if (!v) return; $('kShell').value = v; $('kN').value = kShells[v][1]; kRender(); });
 $('kDC').addEventListener('click', e => {
   const v = e.target.closest('button')?.dataset.dc; if (!v) return;
   if (v === 'filing') { $('kSrc').value = 'filing'; kRender(); return; }
