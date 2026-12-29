@@ -570,6 +570,7 @@ function render() {
     ['', 'Total mass', '≈ ' + kg(s.mass * N), N > 1 ? `≈ ${fmt(Math.max(1, Math.ceil(tons / 100)))} launches at 100 metric tons each` : `the computer ${kg(s.mWs)} of it`],
   ];
   if (N > 1) figs.splice(4, 0, ['', 'Machines', fmt(N), `${fmt(machineW)} W each`]);
+  if (!s.l1) figs.splice(4, 0, ['', 'Delay to users', '≈ 0.02 s', `each way: ${fmt(p.alt / 299.79, 1)} ms for the signal at ${US() ? fmt(p.alt * 0.6214) + ' mi' : fmt(p.alt) + ' km'}, the rest is routing, like Starlink today`]);
   if (window.kReady) drawCost(p, s, N, machineW, rl, sL1, sNear, Object.keys(machines).find(k => ['gpuN', 'gpuW', 'cpuW', 'othW'].every((id, j) => +$(id).value === machines[k][j])));
   const EARTH_W = 47e9, PLAN_W = 1e6 * 120e3, pct = target / EARTH_W * 100;
   const pctTxt = pct >= 1 ? fmt(pct, pct < 10 ? 1 : 0) + '%' : pct >= 0.1 ? fmt(pct, 1) + '%' : pct >= 0.001 ? fmt(pct, 3) + '%' : 'a tiny fraction';
