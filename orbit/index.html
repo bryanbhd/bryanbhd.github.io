@@ -362,10 +362,10 @@ function drawL1(p, s) {
    <circle cx="-30" cy="${cy}" r="90" fill="url(#sg)"/><text x="12" y="${cy + 110}" fill="var(--mu)" font-size="12">Sun</text>
    <line x1="60" x2="350" y1="${cy}" y2="${cy}" stroke="var(--sun)" stroke-opacity=".25" stroke-dasharray="4 6"/>
    <circle cx="350" cy="${cy}" r="13" fill="url(#ea)"/><text x="350" y="${cy + 44}" text-anchor="middle" fill="#dce9ff" font-size="12">Earth</text>
-   <circle cx="${cx}" cy="${cy}" r="3" fill="var(--ink)"/><text x="${cx}" y="${cy + ro + 34}" text-anchor="middle" fill="var(--mu)" font-size="12">L1</text>
+   <circle cx="${cx}" cy="${cy}" r="3" fill="var(--ink)"/><text x="${cx}" y="${cy + ro + 34}" text-anchor="middle" fill="var(--mu)" font-size="12">L1 · ${US() ? '930,000 mi' : '1.5 million km'} from Earth</text>
    <ellipse cx="${cx}" cy="${cy}" rx="${ro}" ry="${ro}" fill="none" stroke="var(--ln)" stroke-width="3"/>
    <text x="12" y="20" fill="var(--mu)" font-size="12">Always in sunlight</text>
-   <text x="12" y="36" fill="var(--mu)" font-size="12">${US() ? '930,000 mi' : '1.5 million km'} from Earth, not to scale</text>
+   <text x="12" y="36" fill="var(--mu)" font-size="12">Not to scale</text>
    ${swarm(p, cx, cy, ro, true)}
    ${relayRing(p, 350, cy)}
    <g id="sat"><rect x="-5" y="-5" width="10" height="10" rx="1.5" fill="#d8dde8"/><rect x="-22" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="7" y="-3" width="15" height="6" fill="var(--sol)"/><rect x="-2" y="5" width="4" height="12" fill="var(--cold)"/></g>`;
