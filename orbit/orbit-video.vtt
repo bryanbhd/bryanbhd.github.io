@@ -1,466 +1,343 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.080
-Data centers in orbit.
+00:00:00.000 --> 00:00:07.020
+Data centers in orbit, what it would really take, and whether it's worth it.
 
-00:00:02.080 --> 00:00:06.200
-What it would really take and whether it's worth it.
-
-00:00:06.200 --> 00:00:08.360
+00:00:07.020 --> 00:00:08.900
 Start with something small.
 
-00:00:08.360 --> 00:00:12.640
-A two GPU workstation, the kind that runs my AI models at home,
+00:00:08.900 --> 00:00:15.280
+A 2 GPU workstation, the kind that runs my AI models at home, uses about 1 kilowatt.
 
-00:00:12.640 --> 00:00:14.680
-uses about one kilowatt.
+00:00:15.280 --> 00:00:20.020
+To run it in space, you'd need about 80 square feet of solar panels, part of it to charge
 
-00:00:14.680 --> 00:00:17.480
-To run it in space, you'd need about 80 square feet
+00:00:20.020 --> 00:00:24.660
+batteries for Earth's shadow, and 25 more square feet of radiator.
 
-00:00:17.480 --> 00:00:20.040
-of solar panels, part of it to charge batteries
-
-00:00:20.040 --> 00:00:23.920
-for Earth's shadow and 25 more square feet of radiator.
-
-00:00:23.920 --> 00:00:26.360
+00:00:24.660 --> 00:00:27.180
 That's because space has no air.
 
-00:00:26.360 --> 00:00:27.920
+00:00:27.180 --> 00:00:28.540
 Fans don't work.
 
-00:00:27.920 --> 00:00:29.200
-The only way to get rid of heat
+00:00:28.540 --> 00:00:32.680
+The only way to get rid of heat is to let a panel glow away, like a stove top cooling
 
-00:00:29.200 --> 00:00:31.040
-is to let a panel glow away,
+00:00:32.680 --> 00:00:35.340
+off in the dark.
 
-00:00:31.040 --> 00:00:33.120
-like a stovetop cooling off in the dark.
-
-00:00:34.680 --> 00:00:36.200
+00:00:35.340 --> 00:00:36.960
 Now scale it up.
 
-00:00:36.200 --> 00:00:40.920
-Every data center on Earth together uses about 47 gigawatts,
+00:00:36.960 --> 00:00:44.840
+Every data center on Earth together uses about 47 gigawatts, around 1.5% of the world's electricity.
 
-00:00:40.920 --> 00:00:44.240
-around one and a half percent of the world's electricity.
+00:00:44.840 --> 00:00:49.760
+Putting that much computing in orbit would take about 170 square miles of panels, and
 
-00:00:44.240 --> 00:00:46.040
-Putting that much computing in orbit
+00:00:49.760 --> 00:00:52.520
+about 400,000 satellites.
 
-00:00:46.040 --> 00:00:49.080
-would take about 170 square miles of panels
-
-00:00:49.080 --> 00:00:51.680
-and about 400,000 satellites.
-
-00:00:51.680 --> 00:00:54.480
+00:00:52.520 --> 00:00:54.720
 SpaceX's approved plan is bigger still.
 
-00:00:54.480 --> 00:00:56.080
-One million satellites,
+00:00:55.020 --> 00:01:01.380
+One million satellites, about two and a half times all the data centers on Earth today.
 
-00:00:56.080 --> 00:00:57.400
-about two and a half times
-
-00:00:57.480 --> 00:00:59.280
-all the data centers on Earth today.
-
-00:01:00.840 --> 00:01:02.240
+00:01:01.380 --> 00:01:04.260
 So what's good about it?
 
-00:01:03.760 --> 00:01:05.880
+00:01:04.260 --> 00:01:06.440
 First, sunlight.
 
-00:01:05.880 --> 00:01:06.920
-In the right orbit,
+00:01:06.440 --> 00:01:10.380
+In the right orbit, a satellite is in sunlight almost all the time.
 
-00:01:06.920 --> 00:01:09.800
-a satellite is in sunlight almost all the time.
+00:01:10.380 --> 00:01:14.300
+No clouds, no night, no power plant, and no fuel bill.
 
-00:01:09.800 --> 00:01:13.760
-No clouds, no night, no power plant and no fuel bill.
-
-00:01:13.760 --> 00:01:15.680
+00:01:14.300 --> 00:01:16.260
 Second, water.
 
-00:01:15.680 --> 00:01:17.800
-On the ground, American data centers
+00:01:16.260 --> 00:01:21.780
+On the ground, American data centers used about 17 billion gallons of water directly
 
-00:01:17.800 --> 00:01:22.640
-used about 17 billion gallons of water directly in 2023
+00:01:21.780 --> 00:01:27.400
+in 2023, and more than 200 billion gallons through the power plants that feed them.
 
-00:01:22.640 --> 00:01:24.680
-and more than 200 billion gallons
-
-00:01:24.680 --> 00:01:26.840
-through the power plants that feed them.
-
-00:01:26.840 --> 00:01:30.280
+00:01:27.400 --> 00:01:30.840
 In space, cooling uses no water at all.
 
-00:01:30.280 --> 00:01:32.160
+00:01:30.840 --> 00:01:32.920
 Third, land.
 
-00:01:32.160 --> 00:01:34.480
+00:01:32.920 --> 00:01:36.720
 Nothing gets built in anyone's backyard.
 
-00:01:36.120 --> 00:01:38.120
-Now the costs and they are real.
+00:01:36.720 --> 00:01:40.120
+Now the costs, and they are real.
 
-00:01:39.400 --> 00:01:41.520
+00:01:40.120 --> 00:01:42.080
 Getting there is expensive.
 
-00:01:41.520 --> 00:01:43.800
-With today's rockets, our model says
+00:01:42.080 --> 00:01:47.060
+With today's rockets, our model says building in orbit costs roughly six times more than
 
-00:01:43.800 --> 00:01:46.480
-building in orbit costs roughly six times more
+00:01:47.060 --> 00:01:48.720
+building on the ground.
 
-00:01:46.480 --> 00:01:48.120
-than building on the ground.
+00:01:48.720 --> 00:01:54.220
+If SpaceX's Starship reaches its price goal, that gap could shrink to about 70% more.
 
-00:01:48.120 --> 00:01:50.800
-If SpaceX's Starship reaches its price goal,
-
-00:01:50.800 --> 00:01:53.600
-that gap could shrink to about 70% more.
-
-00:01:53.600 --> 00:01:55.720
+00:01:54.220 --> 00:01:56.620
 That's why scale matters.
 
-00:01:55.720 --> 00:01:58.760
-Cheaper rockets and satellites built on assembly lines
+00:01:56.620 --> 00:02:01.120
+Cheaper rockets and satellites built on assembly lines like Starlink are the only way to make
 
-00:01:58.760 --> 00:02:01.800
-like Starlink are the only path to affordable.
+00:02:01.120 --> 00:02:04.140
+it affordable.
 
-00:02:03.400 --> 00:02:06.560
-Rockets also pollute and they do it high in the sky
+00:02:04.140 --> 00:02:08.880
+Rockets also pollute, and they do it high in the sky, where it does the most harm.
 
-00:02:06.560 --> 00:02:08.360
-where it does the most harm.
+00:02:08.880 --> 00:02:13.580
+Their soot goes straight into the upper atmosphere, where studies find it warms about 500 times
 
-00:02:08.360 --> 00:02:10.800
-Their soot goes straight into the upper atmosphere
+00:02:13.580 --> 00:02:16.620
+more, pound for pound, than soot from the ground.
 
-00:02:10.800 --> 00:02:13.640
-where studies find it warms about 500 times more
+00:02:16.620 --> 00:02:20.600
+And when old satellites burn up on the way down, they leave behind aluminum oxide, which
 
-00:02:13.640 --> 00:02:16.160
-pound for pound than soot from the ground.
+00:02:20.600 --> 00:02:23.000
+may slow the healing of the ozone layer.
 
-00:02:16.160 --> 00:02:18.440
-And when old satellites burn up on the way down,
-
-00:02:18.440 --> 00:02:20.120
-they leave behind aluminum oxide,
-
-00:02:20.120 --> 00:02:22.560
-which may slow the healing of the ozone layer.
-
-00:02:22.560 --> 00:02:25.720
+00:02:23.000 --> 00:02:26.220
 In 2022, that was about 17 tons.
 
-00:02:25.720 --> 00:02:27.400
-With mega constellations,
+00:02:26.220 --> 00:02:31.780
+With mega-constellations, scientists project more than 360 tons a year.
 
-00:02:27.400 --> 00:02:31.360
-scientists project more than 360 tons a year.
+00:02:31.780 --> 00:02:37.600
+The chemistry is still being studied, but scientists are taking it seriously.
 
-00:02:31.360 --> 00:02:33.360
-The chemistry is still being studied,
-
-00:02:33.360 --> 00:02:35.520
-but scientists are taking it seriously.
-
-00:02:37.120 --> 00:02:38.720
+00:02:37.600 --> 00:02:39.160
 Then there is crowding.
 
-00:02:38.720 --> 00:02:41.640
-If two satellites collide, the pieces can hit others
+00:02:39.160 --> 00:02:43.960
+If two satellites collide, the pieces can hit others, and those pieces hit more.
 
-00:02:41.640 --> 00:02:43.440
-and those pieces hit more.
-
-00:02:43.440 --> 00:02:46.640
+00:02:43.960 --> 00:02:47.100
 That's called Kessler syndrome, a chain reaction.
 
-00:02:46.640 --> 00:02:48.800
-Low orbits clean themselves because thin air
+00:02:47.100 --> 00:02:52.220
+Low orbits clean themselves because thin air drags dead satellites down within a few years.
 
-00:02:48.800 --> 00:02:51.760
-drags dead satellites down within a few years.
+00:02:52.220 --> 00:02:56.600
+But around 600 miles up, dead satellites can stay for centuries.
 
-00:02:51.760 --> 00:02:53.520
-But around 600 miles up,
+00:02:56.600 --> 00:03:01.780
+By our estimate, that layer can safely hold tens of thousands of these satellites, not
 
-00:02:53.520 --> 00:02:56.120
-dead satellites can stay for centuries.
+00:03:01.780 --> 00:03:05.460
+the half million that were planned for it.
 
-00:02:56.120 --> 00:02:58.960
-By our estimate, that layer can safely hold
-
-00:02:58.960 --> 00:03:01.240
-tens of thousands of these satellites,
-
-00:03:01.240 --> 00:03:03.600
-not the half million that were planned for it.
-
-00:03:04.960 --> 00:03:06.840
+00:03:05.460 --> 00:03:07.200
 There's a smarter place to go.
 
-00:03:06.840 --> 00:03:10.440
-A point called L1, nearly a million miles toward the sun
+00:03:07.200 --> 00:03:12.000
+A point called L1, nearly a million miles toward the sun, has constant sunlight and
 
-00:03:10.440 --> 00:03:13.480
-has constant sunlight and cold space on every side
+00:03:12.000 --> 00:03:16.580
+cold space on every side, and anything that breaks just drifts away.
 
-00:03:13.480 --> 00:03:16.160
-and anything that breaks just drifts away.
-
-00:03:16.160 --> 00:03:18.000
+00:03:16.580 --> 00:03:18.780
 The catch is distance.
 
-00:03:18.000 --> 00:03:20.800
+00:03:18.780 --> 00:03:21.340
 Signals take about five seconds each way.
 
-00:03:20.800 --> 00:03:23.000
+00:03:21.340 --> 00:03:23.500
 That's fine for training AI.
 
-00:03:23.000 --> 00:03:24.680
+00:03:23.500 --> 00:03:26.500
 It's too slow for chatting with it.
 
-00:03:26.800 --> 00:03:30.560
+00:03:26.500 --> 00:03:30.260
 What about building things in space instead of launching them?
 
-00:03:30.560 --> 00:03:33.120
+00:03:30.260 --> 00:03:32.660
 It has started, but it's small.
 
-00:03:33.120 --> 00:03:35.920
-A company called Varda has flown factory capsules
+00:03:32.660 --> 00:03:37.860
+A company called VARDA has flown factory capsules that make medicine crystals in orbit and bring
 
-00:03:35.920 --> 00:03:39.120
-that make medicine crystals in orbit and bring them home.
+00:03:37.860 --> 00:03:39.500
+them home.
 
-00:03:39.120 --> 00:03:41.520
+00:03:39.500 --> 00:03:41.680
 Mining asteroids is still a dream.
 
-00:03:41.520 --> 00:03:44.200
-The first private attempt, AstroForge's Odin probe,
+00:03:41.680 --> 00:03:47.040
+The first private attempt, Astroforge's Odin probe, lost contact in 2025, and no company
 
-00:03:44.200 --> 00:03:47.040
-lost contact in 2025 and no company
-
-00:03:47.040 --> 00:03:48.640
+00:03:47.040 --> 00:03:48.820
 has mined an asteroid yet.
 
-00:03:48.640 --> 00:03:51.760
+00:03:48.820 --> 00:03:52.180
 The moon is the most promising long-term.
 
-00:03:51.760 --> 00:03:53.600
-Launching from the moon takes about a quarter
+00:03:52.180 --> 00:03:55.580
+Launching from the moon takes about a quarter of the speed needed to leave Earth, so its
 
-00:03:53.600 --> 00:03:55.240
-of the speed needed to leave Earth.
+00:03:55.580 --> 00:03:58.900
+metal and rock could someday build satellites cheaply.
 
-00:03:55.240 --> 00:03:56.240
-So its metal and rock
+00:03:58.900 --> 00:04:02.540
+But lunar nights last two weeks and there's no industry there yet.
 
-00:03:56.240 --> 00:03:58.720
-could someday build satellites cheaply.
-
-00:03:58.720 --> 00:04:00.240
-But lunar nights last two weeks
-
-00:04:00.240 --> 00:04:02.280
-and there's no industry there yet.
-
-00:04:02.280 --> 00:04:04.520
+00:04:02.540 --> 00:04:06.860
 That's decades away, not years.
 
-00:04:06.680 --> 00:04:08.800
+00:04:06.860 --> 00:04:08.900
 What about a space elevator?
 
-00:04:08.800 --> 00:04:13.080
-Picture a cable from the equator reaching past 22,000 miles
+00:04:08.900 --> 00:04:14.360
+Picture a cable from the equator reaching past 22,000 miles, held tight by a weight
 
-00:04:13.080 --> 00:04:15.840
-held tight by a weight even farther out.
+00:04:14.360 --> 00:04:16.280
+even farther out.
 
-00:04:15.840 --> 00:04:18.240
-Electric climbers would ride it up to high orbit
+00:04:16.280 --> 00:04:19.760
+Electric climbers would ride it up to high orbit in about a week.
 
-00:04:18.240 --> 00:04:19.600
-in about a week.
-
-00:04:19.600 --> 00:04:21.800
+00:04:19.760 --> 00:04:21.940
 No rockets and no soot.
 
-00:04:21.800 --> 00:04:23.440
-For data centers in space,
+00:04:21.940 --> 00:04:27.360
+For data centers in space, that would cut the biggest cost on the bill, getting there.
 
-00:04:23.440 --> 00:04:26.240
-that would cut the biggest cost on the bill, getting there.
-
-00:04:27.240 --> 00:04:28.920
+00:04:27.360 --> 00:04:29.120
 The problem is strength.
 
-00:04:28.920 --> 00:04:30.600
-No material we can make long enough
+00:04:29.120 --> 00:04:34.020
+No material we can make long enough is strong enough to hold its own weight over that distance.
 
-00:04:30.600 --> 00:04:33.680
-is strong enough to hold its own weight over that distance.
+00:04:34.020 --> 00:04:37.440
+Carbon nanotubes could do it on paper, but the longest one ever made is about half
 
-00:04:33.680 --> 00:04:35.600
-Carbon nanotubes could do it on paper,
+00:04:37.440 --> 00:04:42.840
+a meter, and a cable through every orbit would, in time, be hit by every satellite crossing
 
-00:04:35.600 --> 00:04:38.440
-but the longest one ever made is about a half a meter.
+00:04:42.840 --> 00:04:44.080
+its path.
 
-00:04:38.440 --> 00:04:41.120
-And a cable through every orbit would, in time,
-
-00:04:41.120 --> 00:04:43.960
-be hit by every satellite crossing its path.
-
-00:04:43.960 --> 00:04:47.120
+00:04:44.080 --> 00:04:48.520
 The sky full of satellites and an elevator don't mix.
 
-00:04:48.240 --> 00:04:50.800
+00:04:48.520 --> 00:04:51.060
 From the moon, it's a different story.
 
-00:04:50.800 --> 00:04:52.280
-Its gravity is weak.
+00:04:51.060 --> 00:04:56.120
+Its gravity is weak, so a cable from the lunar surface, out past the balance point between
 
-00:04:52.280 --> 00:04:54.360
-So a cable from the lunar surface
+00:04:56.120 --> 00:05:00.480
+the Earth and the moon, could be built with fibers we already make.
 
-00:04:54.360 --> 00:04:57.400
-out past the balance point between the Earth and the moon
+00:05:00.480 --> 00:05:05.260
+That could be how moon rock and metal someday reach orbit cheaply, but it's another project
 
-00:04:57.400 --> 00:05:00.240
-could be built with fibers we already make.
+00:05:05.260 --> 00:05:08.420
+measured in decades.
 
-00:05:00.240 --> 00:05:01.960
-That could be how moon rock and metal
-
-00:05:01.960 --> 00:05:04.000
-someday reach orbit cheaply.
-
-00:05:04.000 --> 00:05:06.560
-But it's another project measured in decades.
-
-00:05:08.160 --> 00:05:11.400
+00:05:08.420 --> 00:05:12.860
 So can data centers in space help heal the environment?
 
-00:05:12.560 --> 00:05:13.760
+00:05:12.860 --> 00:05:13.860
 Not yet.
 
-00:05:13.760 --> 00:05:15.840
-Today, the launches and the burning satellites
+00:05:13.860 --> 00:05:17.420
+Today, the launches and the burning satellites probably do more harm than the water and
 
-00:05:15.840 --> 00:05:18.560
-probably do more harm than the water and land they save.
+00:05:17.420 --> 00:05:18.900
+land they save.
 
-00:05:18.560 --> 00:05:20.800
+00:05:18.900 --> 00:05:21.260
 Cleaner rocket fuel helps.
 
-00:05:20.800 --> 00:05:22.400
-Methane burns with far less soot
+00:05:21.260 --> 00:05:25.100
+Methane burns with far less soot than the kerosene most rockets use.
 
-00:05:22.400 --> 00:05:24.840
-than the kerosene most rockets use.
+00:05:25.100 --> 00:05:29.720
+Reusable spacecraft, fewer satellites burning up, and someday materials from the moon could
 
-00:05:24.840 --> 00:05:27.960
-Reusable spacecraft, fewer satellites burning up,
+00:05:29.720 --> 00:05:32.120
+change that math.
 
-00:05:27.960 --> 00:05:30.800
-and someday materials from the moon could change that math.
+00:05:32.120 --> 00:05:36.640
+Over the long run, moving the heaviest energy users off the planet could ease the load
 
-00:05:31.840 --> 00:05:34.800
-Over the long run, moving the heaviest energy users
+00:05:36.640 --> 00:05:37.800
+on Earth.
 
-00:05:34.800 --> 00:05:37.600
-off the planet could ease the load on Earth.
+00:05:37.800 --> 00:05:42.840
+But for now, the fastest way to make AI kinder to the planet is still down here.
 
-00:05:37.600 --> 00:05:40.280
-But for now, the fastest way to make AI kinder
-
-00:05:40.280 --> 00:05:42.480
-to the planet is still down here.
-
-00:05:42.480 --> 00:05:46.040
+00:05:42.840 --> 00:05:47.920
 Clean power, smarter cooling, and more efficient chips.
 
-00:05:47.640 --> 00:05:50.000
+00:05:47.920 --> 00:05:50.240
 So is it worth it?
 
-00:05:50.000 --> 00:05:51.800
+00:05:50.240 --> 00:05:52.100
 Here's the honest take.
 
-00:05:51.800 --> 00:05:54.120
+00:05:52.100 --> 00:05:54.320
 Not today for most uses.
 
-00:05:54.120 --> 00:05:57.120
-On cost, pollution, crowding, and delay,
+00:05:54.320 --> 00:05:59.980
+On cost, pollution, crowding, and delay, Earth still wins.
 
-00:05:57.120 --> 00:05:58.560
-Earth still wins.
+00:05:59.980 --> 00:06:06.260
+It could become worth it for one narrow job, training big AI models at L1 if three things
 
-00:05:59.760 --> 00:06:02.560
-It could become worth it for one narrow job
+00:06:06.260 --> 00:06:07.260
+happen.
 
-00:06:02.560 --> 00:06:06.880
-training big AI models at L1 if three things happen.
-
-00:06:06.880 --> 00:06:09.040
+00:06:07.260 --> 00:06:09.600
 Launch gets much cheaper.
 
-00:06:09.040 --> 00:06:11.800
+00:06:09.600 --> 00:06:12.020
 Rockets and satellites get cleaner.
 
-00:06:11.800 --> 00:06:14.200
-And satellites go where crashes can't snowball,
+00:06:12.020 --> 00:06:17.020
+And satellites go where crashes can't snowball, not 600 miles up.
 
-00:06:14.200 --> 00:06:15.400
-not 600 miles up.
+00:06:17.020 --> 00:06:20.580
+Building with materials from the moon is the biggest long-term prize, but that's
 
-00:06:16.600 --> 00:06:18.320
-Building with materials from the moon
+00:06:20.580 --> 00:06:22.080
+decades away.
 
-00:06:18.320 --> 00:06:21.880
-is the biggest long-term prize, but that's decades away.
-
-00:06:21.880 --> 00:06:25.640
+00:06:22.080 --> 00:06:25.720
 For now, this makes sense as research and small pilots.
 
-00:06:25.640 --> 00:06:28.960
-A million satellites approved for the riskiest altitude
+00:06:25.720 --> 00:06:32.300
+A million satellites, approved for the riskiest altitude, is getting ahead of the science.
 
-00:06:28.960 --> 00:06:30.560
-is getting ahead of the science.
-
-00:06:32.120 --> 00:06:34.480
+00:06:32.300 --> 00:06:34.660
 The physics isn't the barrier.
 
-00:06:34.480 --> 00:06:37.760
+00:06:34.660 --> 00:06:38.080
 The price, the pollution, and the crowding are.
 
-00:06:37.760 --> 00:06:40.000
-And all three can be solved
+00:06:38.080 --> 00:06:43.760
+And all three can be solved if we're careful about how we go.
 
-00:06:40.000 --> 00:06:41.880
-if we're careful about how we go.
+00:06:43.760 --> 00:06:48.700
+This was a fun simulation based on Astraveo's video, built with the help of Claude and fact
 
-00:06:43.520 --> 00:06:46.720
-This was a fun simulation based on Astraveo's video,
-
-00:06:46.720 --> 00:06:48.200
-built with the help of Claude,
-
-00:06:48.200 --> 00:06:49.720
-and fact-checked by Gemini.
+00:06:48.700 --> 00:06:49.660
+checked by Gemini.
