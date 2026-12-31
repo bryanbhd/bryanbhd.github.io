@@ -199,7 +199,28 @@ One identity for the sandbox's web apps instead of a local login per app.
 - **Two-track auth** — people sign in with Entra; pipelines and services keep machine
   identities (Vault AppRole), so automation never depends on an interactive login.
 
-### 9. Data centers in orbit · *POC (interactive model)*
+### 9. AI software factory and agent operating model · *Reference build (factory at v0)*
+
+How I run AI coding agents across many parallel work streams without giving up review or control.
+
+- **AI Code Factory** — an unattended spec-to-code pipeline that escalates from a small local
+  model, to a stronger model with best-of-n, to an agent in an isolated VM. Work is accepted only
+  if it passes **held-out tests the models never see** plus linter, semgrep and gitleaks; every
+  task has a hard budget (tokens, minutes, watt-seconds). Output is a branch for a human to
+  review — nothing merges automatically.
+- **Measuring the AI reviewers, not trusting them** — the first hand-checked review measurement
+  found about half of all reviewer claims wrong, and two suggested "fixes" that would have caused
+  harm. Reviewers are now calibrated with **planted bugs**: the best local model caught 5 of 6
+  with no false alarms; others caught 0–3. The factory never lets a model judge be the final
+  arbiter.
+- **Many work streams, one rulebook** — parallel agent sessions, one per project or branch,
+  under a shared agent standard; every change goes through a pull request and the security gate,
+  and agents never approve or merge their own work.
+- **Rules enforced in code, learned from incidents** — guard hooks block secrets pasted into
+  chat and commands that would dump configuration; destructive actions need an explicit yes to
+  the exact command and a verified backup first.
+
+### 10. Data centers in orbit · *POC (interactive model)*
 
 I was curious what my own workstation would look like in space after watching
 [SpaceX's Million Satellites Fail a Basic Physics Test](https://www.youtube.com/watch?v=piuEOeBkNQc)
