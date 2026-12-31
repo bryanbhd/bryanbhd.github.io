@@ -70,11 +70,11 @@ AI Platform / MLOps or Systems Architect.</p>
 <hr />
 <h2>Positioning</h2>
 <p>20+ years in enterprise IT, 3+ at the architecture level — cloud migrations, M&amp;A technology
-integration, and identity modernization across four acquisitions, plus building and leading a
+integration, and identity modernization across four acquisitions, plus building and owning a
 60+-control SOX/ITGC compliance program.</p>
-<p><strong>At work</strong>, more recently: &ldquo;Script Portal,&rdquo; an internal platform for interchangeable
-agentic-AI backends under one allowlist + output-masking safety model; Playwright RPA agents
-for SOX audit evidence; the org&rsquo;s GitHub Enterprise Copilot rollout.</p>
+<p><strong>At work:</strong> I own the 60+-control SOX/ITGC compliance program and the org&rsquo;s GitHub Enterprise
+Copilot deployment, and owned the technology integration for four acquisitions, including identity
+modernization for ~1,800 users.</p>
 <p><strong>Independently</strong> (personal R&D; foundation: Texas McCombs AI/ML post-grad, 2024–2025): a full
 MLOps governance lifecycle (model registry, champion/challenger promotion with rollback,
 automated drift detection, data lineage), an LLM security triage tool, and LLM cost analytics —
@@ -83,11 +83,10 @@ all on a self-hosted, dual-GPU Incus/k3s fleet.</p>
 engineering — few people have both.</p>
 <hr />
 <h2>Selected projects</h2>
-<p>Each project is tagged <strong>[Work]</strong> (current employer) or <strong>[Independent R&amp;D]</strong> (personal), and
-scoped: <strong>Pilot</strong> (in limited use on real workloads, ahead of formal rollout),
+<p>Personal projects, built and run on my own infrastructure. Each is scoped:
 <strong>Reference build</strong> (complete and running, single-environment / not scale-tested), <strong>POC</strong>
 (proves the pattern).</p>
-<h3>1. AI Governance &amp; MLOps Lifecycle — <strong>[Independent R&amp;D]</strong> · <em>Reference build, flagship</em></h3>
+<h3>1. AI Governance &amp; MLOps Lifecycle · <em>Reference build, flagship</em></h3>
 <p>An end-to-end model-governance pipeline for a 7-agent LLM system, applying SOX/ITGC evidentiary
 rigor to AI oversight.</p>
 <p><strong>Detail —</strong> <a href="case-studies/mlops-governance/">Case study: a real gate-fail → fix → re-validate cycle</a></p>
@@ -113,30 +112,8 @@ rigor to AI oversight.</p>
 <li><strong>Stack:</strong> MLflow 3.x (Postgres backend, decoupled artifact volume, Vault-sourced secrets,
   AppRole), Marquez, Ollama, Grafana, Python.</li>
 </ul>
-<h3>2. Provider-Agnostic Agentic AI Platform (&ldquo;Script Portal&rdquo; / Agent Bridge) — <strong>[Work]</strong> · <em>Pilot — daily driver</em></h3>
-<p>An internal accelerator — teams get interchangeable agentic-AI backends that can act against
-real enterprise systems under one allowlist and masking model, instead of a per-tool approval
-for every new agent.</p>
-<ul>
-<li><strong>Interchangeable agent backends</strong> — Claude Code CLI, Copilot GPT CLI, and a <strong>custom VS Code
-  &ldquo;Agent Bridge&rdquo; extension</strong> (LLM-broker) — behind a shared allowlist and output-masking layer.</li>
-<li><strong>Provider-independent agent contract</strong> — spans tool use, memory, reasoning workflows, and
-  decision frameworks, so the underlying model or vendor can be swapped without changing how
-  agents are invoked or governed.</li>
-<li><strong>Secret-aware execution framework</strong> with output masking applied to agent transcripts, so
-  agents can act against authenticated internal systems under one safety model rather than
-  per-tool exceptions.</li>
-<li><strong>Piloted on identity-lifecycle workflows</strong> — account-hygiene checks, expiring-credential
-  monitoring, and tickets whose summary and detail are <strong>model-generated</strong> rather than
-  templated, with credential renewal handled inside the same governed boundary.</li>
-<li><strong>Closed loop, not just detection</strong> — privileged actions run <em>inside</em> the allowlist and
-  masking boundary rather than as scripted exceptions around it, so the framework extends to
-  new use cases under the same governance model.</li>
-</ul>
-<p><em>Scope: single-operator pilot. Broader rollout is designed around a dedicated service identity
-with least-privilege delegation.</em></p>
-<h3>3. Agentic-OS Sandbox — <strong>[Independent R&amp;D]</strong> · <em>Reference build (self-hosted AI platform)</em></h3>
-<p>A ~60-instance self-hosted platform on a single dual-GPU host — the environment projects 1 and 4 run in.</p>
+<h3>2. Agentic-OS Sandbox · <em>Reference build (self-hosted AI platform)</em></h3>
+<p>A ~60-instance self-hosted platform on a single dual-GPU host — the environment projects 1 and 3 run in.</p>
 <p><strong>Detail —</strong> <a href="architecture/">Architecture &amp; infrastructure deck</a> ·
 <a href="model-cards/">AI service cards</a> for the on-prem model fleet ·
 <a href="case-studies/gpu-economics/">Case study: self-hosted GPU economics</a> ·
@@ -159,7 +136,7 @@ with least-privilege delegation.</em></p>
   agents); a local Ollama fleet (~20 models) with role-based routing behind a metrics-tapping
   proxy.</li>
 </ul>
-<h3>4. AI Security Triage (garak-triage) — <strong>[Independent R&amp;D]</strong> · <em>Reference build</em></h3>
+<h3>3. AI Security Triage (garak-triage) · <em>Reference build</em></h3>
 <p>A red-team scanning and triage pipeline for LLM endpoints.</p>
 <ul>
 <li>Runs <strong>garak</strong> probes against model endpoints; guardrail-aware scans (with/without the
@@ -170,23 +147,7 @@ with least-privilege delegation.</em></p>
 <li>Paired with an <strong>llm-guard guardrail</strong> (LiteLLM integration) that returns a graceful
   200-refusal instead of a hard 400 on block.</li>
 </ul>
-<h3>5. SOX/ITGC Automation &amp; Copilot Enterprise Governance — <strong>[Work]</strong> · <em>Pilot</em></h3>
-<ul>
-<li><strong>Two cooperating Playwright RPA agents</strong> run the audit-evidence cycle end to end — the first
-  interprets incoming evidence requests and resolves what each control activity requires; the
-  second collects the required records from enterprise systems and assembles timestamped,
-  masked <strong>evidence packages</strong> filed under the correct control.</li>
-<li><strong>Auditor-ready output</strong> — evidence arrives already scoped to the control activity rather than
-  as raw exports someone has to reconcile by hand.</li>
-<li>Built and led the <strong>SOX/ITGC compliance program</strong> — 60+ control activities, PowerShell-
-  automated evidence generation; primary liaison between Infrastructure, Security, and Audit.</li>
-<li>Manage the org&rsquo;s <strong>GitHub Enterprise Copilot</strong> deployment; built an n8n workflow monitoring
-  seat utilization — reclaimed 25 inactive seats (~$475–725/month).</li>
-<li>Led <strong>M&amp;A technology integration for four acquisitions</strong> — M365 tenant consolidation, AD/Entra
-  ID identity integration for ~1,800 users, 400+ mailbox/OneDrive migrations, multi-forest AD
-  trust across 6 forests.</li>
-</ul>
-<h3>6. Multi-Account AWS Landing Zone — <strong>[Independent R&amp;D]</strong> · <em>Reference build (control plane)</em></h3>
+<h3>4. Multi-Account AWS Landing Zone · <em>Reference build (control plane)</em></h3>
 <p>A personally-owned <strong>9-account AWS Organization</strong> built as a governance reference
 architecture — the multi-account control plane, not a workload environment.</p>
 <ul>
@@ -207,23 +168,8 @@ architecture — the multi-account control plane, not a workload environment.</p
 <p><em>Scope: control-plane and governance build. The workload OUs are provisioned but intentionally
 unpopulated — the artifact is the account structure, delegation model, and identity federation,
 not running services.</em></p>
-<h3>7. SaaS Procurement &amp; Spend Optimization Platform — <strong>[Work]</strong> · <em>Pilot</em></h3>
-<p>An Azure-hosted internal portal that turns scattered vendor licensing data into a single
-view of software spend and seat waste.</p>
-<ul>
-<li><strong>Multi-source aggregation</strong> — pulls licensing and usage data from vendor REST APIs and
-  normalizes seat models that differ from vendor to vendor into one comparable schema.</li>
-<li><strong>Waste detection</strong> — surfaces duplicate license assignments, unused seats, and per-vendor
-  spend, producing an actionable reclaim list rather than a static dashboard.</li>
-<li><strong>Shared component library</strong> — reuses helpers from the agent framework (project 2): Active
-  Directory and Graph email helpers, plus the duplicate-account detection logic generalized into
-  duplicate <strong>license</strong> assignment detection — the same instinct applied to identity and to spend.</li>
-<li><strong>Delivery</strong> — built through agentic AI-assisted development (Claude Code, GitHub Copilot)
-  and shipped via <strong>Azure DevOps build and release pipelines</strong> with Azure service connections.</li>
-</ul>
-<hr />
-<h3>8. DevSecOps Pipeline, Secrets Hygiene &amp; Backup Automation — <strong>[Independent R&amp;D]</strong> · <em>Reference build</em></h3>
-<p>The CI/CD, security-scanning and recovery layer behind project 3: every change to the platform
+<h3>5. DevSecOps Pipeline, Secrets Hygiene &amp; Backup Automation · <em>Reference build</em></h3>
+<p>The CI/CD, security-scanning and recovery layer behind project 2: every change to the platform
 repo goes through a multi-scanner security gate, and every finding lands in one tracked place.</p>
 <p><strong>Detail —</strong> <a href="case-studies/patching-backup-reliability/">Case study: patching and backup reliability</a></p>
 <ul>
@@ -251,7 +197,49 @@ repo goes through a multi-scanner security gate, and every finding lands in one 
   database (read-only dump accounts); everything <strong>age-encrypted to a hardware-key recipient</strong>,
   shipped off-box to a NAS and checksum-verified; a status dashboard over the job history.</li>
 </ul>
-<h3>9. Data centers in orbit — <strong>[Independent R&amp;D]</strong> · <em>POC (interactive model)</em></h3>
+<h3>6. Propose-only Outlook assistant (MCP) · <em>Reference build (in daily use)</em></h3>
+<p>An MCP server that lets a local agent read my Outlook.com mail and calendar, but never change
+them: every move, delete, folder, draft or unsubscribe is filed as a proposal that I approve.</p>
+<ul>
+<li><strong>Read is automatic, acting needs a person</strong> — the model gets read tools and <code>propose_*</code>
+  tools only; there is no approve or apply tool for it to call. Approval happens in a separate
+  service with its own page, and the change is applied with a separate write credential the
+  agent&rsquo;s process cannot read.</li>
+<li><strong>Split identities</strong> — two Entra app registrations (read-only and read/write, no send
+  permission), tokens kept in Vault and loaded at start by per-service AppRoles.</li>
+<li><strong>Mail is data, never instructions</strong> — red-team tests with planted &ldquo;your change was approved&rdquo;
+  and instruction-carrying emails; proposals expire, and an approval must match the exact
+  revision the owner previewed (staged attachments are checked by hash).</li>
+<li><strong>Locked-down runtime</strong> — default-deny firewall in and out, a Microsoft-only egress proxy,
+  audit log of every applied change.</li>
+<li>Now the base of a self-hosted proactive assistant: a morning brief plus a proposal queue
+  across mail accounts (Graph and IMAP).</li>
+</ul>
+<h3>7. Photography studio site and chatbot (Shutterbot) · <em>Reference build (internal, pre-launch)</em></h3>
+<p>A generated studio website for a local photographer, with a retrieval-augmented chatbot.</p>
+<ul>
+<li><strong>Page generator</strong> — every page, price sample and option comes from one Python generator;
+  sample prices are backed by a sourced Dallas–Fort Worth market survey.</li>
+<li><strong>Local vision model tags real photos</strong> — alt text, session type and quality flags (blurry,
+  eyes closed) from a model on my own GPUs; a person reviews the result before it is used.</li>
+<li><strong>Shutterbot</strong> — RAG chat over the site&rsquo;s own content behind a guarded LLM gateway; always
+  says it is an AI, has a one-file off switch, and is reachable only through the reverse proxy.</li>
+<li><strong>Honest labelling</strong> — AI-generated placeholder images are marked on the page and never
+  passed off as the photographer&rsquo;s work; client permission is confirmed before any real photo
+  goes public.</li>
+</ul>
+<h3>8. Entra ID single sign-on for self-hosted apps · <em>Reference build</em></h3>
+<p>One identity for the sandbox&rsquo;s web apps instead of a local login per app.</p>
+<ul>
+<li><strong>Sign-in at the edge</strong> — oauth2-proxy instances behind Caddy put Entra ID sign-in (with
+  MFA by conditional access) in front of apps that have no SSO of their own, per app or per
+  path (e.g. viewing is open, delete/restore needs sign-in).</li>
+<li><strong>Native OIDC where the app supports it</strong> — knowledge base and security-findings tooling
+  signed in through Entra directly, with group claims mapped to app roles.</li>
+<li><strong>Two-track auth</strong> — people sign in with Entra; pipelines and services keep machine
+  identities (Vault AppRole), so automation never depends on an interactive login.</li>
+</ul>
+<h3>9. Data centers in orbit · <em>POC (interactive model)</em></h3>
 <p>I was curious what my own workstation would look like in space after watching
 <a href="https://www.youtube.com/watch?v=piuEOeBkNQc">SpaceX&rsquo;s Million Satellites Fail a Basic Physics Test</a>
 (Astraveo), so I built a visual model inspired by it: <strong><a href="orbit/">Data centers in orbit</a></strong>.</p>
@@ -268,7 +256,7 @@ repo goes through a multi-scanner security gate, and every finding lands in one 
 <thead>
 <tr>
 <th>Area</th>
-<th>Evidenced (projects above)</th>
+<th>Evidenced</th>
 <th>Actively building</th>
 </tr>
 </thead>
@@ -280,7 +268,7 @@ repo goes through a multi-scanner security gate, and every finding lands in one 
 </tr>
 <tr>
 <td><strong>Agentic AI</strong></td>
-<td>provider-agnostic orchestration, VS Code broker extension, MCP/A2A services, RAG (Qdrant), guardrails (llm-guard), garak red-teaming</td>
+<td>MCP/A2A services, propose-only MCP tools with human approval, RAG chat (Shutterbot), role-based routing across a local model fleet, RAG (Qdrant), guardrails (llm-guard), garak red-teaming</td>
 <td>LangGraph multi-agent; agentic RAG</td>
 </tr>
 <tr>
@@ -290,7 +278,7 @@ repo goes through a multi-scanner security gate, and every finding lands in one 
 </tr>
 <tr>
 <td><strong>Infra / platform</strong></td>
-<td>Incus fleet, k3s, Slurm, GlusterFS, GPU passthrough, ZFS, segmented networking, Caddy, Vault</td>
+<td>Incus fleet, k3s, Slurm, GlusterFS, GPU passthrough, ZFS, segmented networking, Caddy, Vault, Entra ID SSO (oauth2-proxy, OIDC)</td>
 <td>Terraform; GitOps (ArgoCD/Flux)</td>
 </tr>
 <tr>
@@ -300,7 +288,7 @@ repo goes through a multi-scanner security gate, and every finding lands in one 
 </tr>
 <tr>
 <td><strong>Cloud</strong></td>
-<td>AWS SA-Associate + AI Practitioner; Azure Solutions Architect Expert; multi-account AWS Organization (project 6), Landing Zones, Well-Architected</td>
+<td>AWS SA-Associate + AI Practitioner; Azure Solutions Architect Expert; multi-account AWS Organization (project 4), Landing Zones, Well-Architected</td>
 <td>deeper hands-on breadth on both</td>
 </tr>
 <tr>
@@ -315,7 +303,7 @@ repo goes through a multi-scanner security gate, and every finding lands in one 
 </tr>
 <tr>
 <td><strong>Enterprise delivery</strong></td>
-<td>M&amp;A integration ×4, identity modernization (~1,800 users), SOX program lead, Copilot rollout, lead-by-influence</td>
+<td>M&amp;A integration ×4, identity modernization (~1,800 users), SOX program owner, Copilot rollout, lead-by-influence</td>
 <td>—</td>
 </tr>
 </tbody>
@@ -340,13 +328,11 @@ repo goes through a multi-scanner security gate, and every finding lands in one 
 <ul>
 <li><strong>Independent R&amp;D</strong> is personal work, not a production system with a user base — it
   demonstrates architecture judgment, integration breadth, and knowledge of failure modes. The
-  sandbox is a <strong>single-host reference platform</strong> (projects 1, 3, 4); the AWS landing zone is a
-  control-plane build with intentionally unpopulated workload OUs (project 6).</li>
+  sandbox is a <strong>single-host reference platform</strong> (projects 1, 2, 3, 6, 8); the AWS landing zone is a
+  control-plane build with intentionally unpopulated workload OUs (project 4).</li>
 <li><strong>&ldquo;At scale / in production&rdquo; evidence</strong> comes from the <strong>work</strong> at my current employer: four
-  M&amp;A integrations, identity modernization for ~1,800 users, a 60+-control SOX program, and an
-  org-wide Copilot rollout. The agent-platform projects built on top of that experience —
-  Script Portal, the SOX evidence agents, and the spend portal — are <strong>pilots</strong> ahead of formal
-  rollout. Projects 2, 5, 7.</li>
+  M&amp;A integrations, identity modernization for ~1,800 users, a 60+-control SOX program I own,
+  and an org-wide Copilot rollout. Work projects are not shown on this site.</li>
 </ul>
 <hr />
 <h2>Verification</h2>
@@ -366,7 +352,7 @@ repo goes through a multi-scanner security gate, and every finding lands in one 
   Business, UT Austin — <a href="https://vrfy.digital/index.php?key=onsxllql">verify</a> · conferred July
   2025, 9.5 CEUs</li>
 </ul>
-<footer>Built from <code>portfolio.md</code>. Updated 2026-12-29.</footer>
+<footer>Built from <code>portfolio.md</code>. Updated 2026-12-31.</footer>
 </div>
 </body>
 </html>
