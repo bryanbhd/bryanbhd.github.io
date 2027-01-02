@@ -156,6 +156,8 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
    </div>
    <div>
     <h2 id="head" class="sub">What it takes</h2>
+    <p id="headNote" class="note" style="margin-top:-6px;opacity:.8"></p>
+    <p style="margin:-4px 0 10px"><button type="button" id="resetSim">Back to the video’s numbers</button></p>
     <div class="figs" id="figs"></div>
     <p class="cmp" id="cmp"></p>
    </div>
@@ -239,6 +241,7 @@ h2.cap{font-size:18px;color:var(--mu);font-family:Inter,sans-serif;font-weight:5
  <div class="wrap">
   <h2 id="costHead">What it costs</h2>
   <p class="lede" id="costSay"></p>
+  <p class="cmp" style="margin-top:-4px">The video’s “roughly six times” today and “about 70% more” with Starship are for B200 AI servers in the default low orbit (about 6.2× and 1.7× here). A small workstation costs relatively more to put in space, because launch outweighs its cheap computer, and L1 multiplies the launch cost by about 5.</p>
   <div class="scroll"><table class="ctab"><thead><tr><th></th><th>On Earth</th><th>In space, today's rockets</th><th>In space, if Starship hits its target</th></tr></thead><tbody id="costT"></tbody></table></div>
   <p class="cmp">Rough estimates, not quotes. Computers: about $15k for the workstation, $300k per H200 server and $500k per B200 server. On Earth: about $11 million per MW to build, split roughly 30% building and land, 45% power (grid hookup, UPS batteries with 5–15 minutes of runtime, diesel generators) and 25% cooling (chillers, AC, cooling towers, liquid cooling), plus 5 years of power at 7¢ per kWh with 30% extra for cooling. In space: launch about $3,000 per kg on today's reusable rockets and $300 per kg if Starship reaches its goals (about 5× more to reach L1; estimates run 4–6×), plus solar panels, radiator, frame and radio at about $29 per watt today or $15 per watt mass-produced, and batteries at about $1,500 per kWh for space-grade lithium-ion today or $300 per kWh mass-produced, sized by the simulator (bigger when the orbit passes through Earth's shadow). Battery weight is already in the launch cost. Satellites last about 5 years and cannot be repaired, so the computers in space get about 30% extra for spare units and radiation protection.</p>
  </div>
@@ -613,6 +616,9 @@ function render() {
   $('head').textContent = isFinite(s.Arad)
     ? `${area(total)} of solar panels and radiator to run ${power(N > 1 ? target : s.P)}${N > 1 ? ' of computers' : ''}`
     : `The radiator cannot work at ${p.tc} °C here`;
+  $('headNote').textContent = (s.l1 || s.fe === 0)
+    ? 'This orbit stays in sunlight, so it needs less panel than the video\u2019s about 80 sq ft, which is for an orbit that passes through Earth\u2019s shadow (the default here).'
+    : '';
   const tons = s.mass * N / 1000;
   const figs = [
     ['sol', 'Solar array', area(s.Asa * N), `${power(s.Psa * N)} at end of life`],
@@ -861,6 +867,28 @@ orb.addEventListener('click', e => { if (e.target.closest('#l1mark')) $('qOrbit'
 window.markQuick = markQuick;
 render();
 }
+// Space or K plays/pauses the video while it is on screen (not while typing in a field or pressing a button).
+(() => {
+  const v = document.getElementById('narr');
+  if (!v) return;
+  let onScreen = false;
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(v);
+  const rs = document.getElementById('resetSim');
+  if (rs) rs.addEventListener('click', () => {                 // forget saved calculator settings, start from the defaults
+    try { localStorage.removeItem('orbit-sim'); localStorage.removeItem('orbit-sim-k2'); } catch (e) {}
+    location.reload();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.code !== 'Space' && e.key !== 'k' && e.key !== 'K') return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(t.tagName))) return;
+    if (t === v) return;                                   // the player handles Space itself when focused
+    if (!onScreen) return;
+    e.preventDefault();                                    // no page scroll
+    if (v.paused) { v.play(); } else { v.pause(); }
+  });
+})();
 </script>
 </body>
 </html>
